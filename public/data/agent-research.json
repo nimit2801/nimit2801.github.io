@@ -1,13 +1,13 @@
 {
-  "generatedAt": "2026-11-29T01:05:41Z",
+  "generatedAt": "2026-11-29T13:05:12Z",
   "windowDays": 7,
   "summary": "This cycle says major labs are packaging agent workflows for broader adoption (Gemini Spark, Codex mobile), Codex keeps expanding — mobile, enterprise, and deeper agent-loop engineering, event-driven and browser/MCP plumbing is becoming part of the agent conversation. The deeper pattern is that agentic AI is being compressed, packaged, and made more inspectable at the same time.",
   "sourceStats": {
-    "items": 39,
+    "items": 40,
     "sources": {
       "GitHub": 34,
       "Google AI": 1,
-      "Hacker News": 2,
+      "Hacker News": 3,
       "OpenAI": 2
     }
   },
@@ -56,6 +56,19 @@
       "why": "A lot of the quality gap in agents still comes down to state handling, durability, and clearer control flow."
     },
     {
+      "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
+      "source": "Hacker News",
+      "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+      "meta": "139 pts · 47 comments",
+      "topics": [
+        "Major labs"
+      ],
+      "publishedAt": "2026-11-29T10:46:31Z",
+      "score": 539,
+      "summary": "",
+      "why": "Major lab launches still reshape the practical design space for agent builders almost overnight."
+    },
+    {
       "title": "Launch HN: Versine (YC F26) – MCP to send and receive money",
       "source": "Hacker News",
       "url": "https://news.ycombinator.com/item?id=50634426",
@@ -71,26 +84,10 @@
       "why": "MCP keeps surfacing as the connective tissue for more grounded agent workflows — standard tool surfaces are still one of the cleanest leverage points in the stack."
     },
     {
-      "title": "Show HN: Brickie – Deploy sandboxes in your own AWS account",
-      "source": "Hacker News",
-      "url": "https://github.com/hatchet-dev/brickie",
-      "meta": "35 pts · 13 comments",
-      "topics": [
-        "Tool use",
-        "Multi-agent workflows",
-        "Memory and state",
-        "Open weights"
-      ],
-      "publishedAt": "2026-11-24T15:48:34Z",
-      "score": 204,
-      "summary": "Hey HN, this is Alexander from Hatchet ( https:&#x2F;&#x2F;github.com&#x2F;hatchet-dev&#x2F;hatchet ). We’re releasing a new open-source project today called Brickie. Brickie lets you run sandboxes in your own cloud account, primarily targeting EKS on AWS. Sandboxes are an incredibly useful primitive for agentic applications. They serve two main functions: (1) a way for the agent to safely execute untrusted code, and (2) a durable filesystem for agents to preserve their state via snapshots. We decided to start building this after we started on a package called `@hatchet-dev&#x2F;sandbox` to integrate more directly with various sandbox providers, like E2B, Daytona, Archil, and Modal. We discovered that a lot of users had a requirement to self-host their sandbox infra for part of (or all of) their stack, due to a self-host requirement for enterprises. We searched around for the easiest way for users to self-host a sandbox stack and agent-sandbox ( https:&#x2F;&#x2F;agent-sandbox.sigs.k8s.io ) was the closest thing to what we had in mind: it’s a kubernetes-sigs project implementing a Kubernetes operator which spawns sandboxes as pods on supported isolation layers like Firecracker, gVisor, and Kata Containers. We learned that many platform teams were adopting this because it&#x27;s a standard k8s-based deployment model and is pretty easy to customize the isolation layer, network config, etc. However, it was missing some necessary features. brickie builds on top of the agent-sandbox project and extends it to support proper sandbox (filesystem-based) snapshots, fork, pause, and resume, all while bundling a proper orchestration and observability layer via Hatchet. Zooming out a bit, Hatchet is an orchestration engine which supports durable execution ( https:&#x2F;&#x2F;hatchet.run&#x2F;blog&#x2F;durable-execution ). Throughout 2026, we saw high adoption from users building agents using durable workflows as the statefulness layer and execution model. But as sandboxes became more popular, something didn’t sit right with us. Sandboxes _also_ provide a durability layer, but at the filesystem level, and it became important to disambiguate what we call session state from filesystem state . I wrote a lot more about this here: https:&#x2F;&#x2F;hatchet.run&#x2F;blog&#x2F;agent-statefulness . The problem with having state in multiple places is that it needs coordination, which adds complexity to your application. This was part of the motivation behind `@hatchet-dev&#x2F;sandbox`: we wanted to provide an easy way to take coordinated snapshots of agent state, even when using an external sandbox provider. So when we started looking at self-hosted sandbox options, it was critical that this architecture was supported well. We decided to support this in brickie using a pretty simple snapshotting mechanism which tars and stores snapshots in an object store (S3). This is something we’re actively working to improve and make more performant. Brickie is early and in beta, we&#x27;re looking for testers, contributors, and feedback on the deployment model. Thanks in advance!",
-      "why": "Self-hosted sandboxes and MCP tunnels solve the enterprise 'my data in your sandbox' blocker that has been the single biggest friction point for production agent deployments."
-    },
-    {
       "title": "google-gemini/gemini-cli",
       "source": "GitHub",
       "url": "https://github.com/google-gemini/gemini-cli",
-      "meta": "109318 stars · updated Sat, 28 Nov 2026 01:12:45 UTC",
+      "meta": "109355 stars · updated Sun, 29 Nov 2026 01:16:33 UTC",
       "topics": [
         "Tool use",
         "Open weights",
@@ -98,7 +95,7 @@
         "Coding agents"
       ],
       "publishedAt": "2025-04-17T17:04:31Z",
-      "score": 686110,
+      "score": 686348,
       "summary": "An open-source AI agent that brings the power of Gemini directly into your terminal.",
       "why": "The local/open-weight ecosystem keeps making serious agent workflows cheaper to run, inspect, and iterate."
     },
@@ -106,7 +103,7 @@
       "title": "LearningCircuit/local-deep-research",
       "source": "GitHub",
       "url": "https://github.com/LearningCircuit/local-deep-research",
-      "meta": "9687 stars · updated Sun, 29 Nov 2026 01:04:18 UTC",
+      "meta": "9689 stars · updated Sun, 29 Nov 2026 12:58:58 UTC",
       "topics": [
         "Tool use",
         "Evaluation",
@@ -114,7 +111,7 @@
         "Major labs"
       ],
       "publishedAt": "2025-02-09T15:41:32Z",
-      "score": 60156,
+      "score": 60170,
       "summary": "~95% on SimpleQA (e.g. Qwen3.6-27B on a 3090). Supports all local and cloud LLMs (llama.cpp, Ollama, Google, ...). 10+ search engines - arXiv, PubMed, your private documents. Everything Local & Encrypted.",
       "why": "The local/open-weight ecosystem keeps making serious agent workflows cheaper to run, inspect, and iterate."
     }
@@ -189,6 +186,19 @@
           "why": "MCP keeps surfacing as the connective tissue for more grounded agent workflows — standard tool surfaces are still one of the cleanest leverage points in the stack."
         },
         {
+          "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
+          "source": "Hacker News",
+          "url": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+          "meta": "139 pts · 47 comments",
+          "topics": [
+            "Major labs"
+          ],
+          "publishedAt": "2026-11-29T10:46:31Z",
+          "score": 539,
+          "summary": "",
+          "why": "Major lab launches still reshape the practical design space for agent builders almost overnight."
+        },
+        {
           "title": "Show HN: Brickie – Deploy sandboxes in your own AWS account",
           "source": "Hacker News",
           "url": "https://github.com/hatchet-dev/brickie",
@@ -224,7 +234,7 @@
           "title": "google-gemini/gemini-cli",
           "source": "GitHub",
           "url": "https://github.com/google-gemini/gemini-cli",
-          "meta": "109318 stars · updated Sat, 28 Nov 2026 01:12:45 UTC",
+          "meta": "109355 stars · updated Sun, 29 Nov 2026 01:16:33 UTC",
           "topics": [
             "Tool use",
             "Open weights",
@@ -232,7 +242,7 @@
             "Coding agents"
           ],
           "publishedAt": "2025-04-17T17:04:31Z",
-          "score": 686110,
+          "score": 686348,
           "summary": "An open-source AI agent that brings the power of Gemini directly into your terminal.",
           "why": "The local/open-weight ecosystem keeps making serious agent workflows cheaper to run, inspect, and iterate."
         },
@@ -240,7 +250,7 @@
           "title": "LearningCircuit/local-deep-research",
           "source": "GitHub",
           "url": "https://github.com/LearningCircuit/local-deep-research",
-          "meta": "9687 stars · updated Sun, 29 Nov 2026 01:04:18 UTC",
+          "meta": "9689 stars · updated Sun, 29 Nov 2026 12:58:58 UTC",
           "topics": [
             "Tool use",
             "Evaluation",
@@ -248,7 +258,7 @@
             "Major labs"
           ],
           "publishedAt": "2025-02-09T15:41:32Z",
-          "score": 60156,
+          "score": 60170,
           "summary": "~95% on SimpleQA (e.g. Qwen3.6-27B on a 3090). Supports all local and cloud LLMs (llama.cpp, Ollama, Google, ...). 10+ search engines - arXiv, PubMed, your private documents. Everything Local & Encrypted.",
           "why": "The local/open-weight ecosystem keeps making serious agent workflows cheaper to run, inspect, and iterate."
         },
@@ -256,14 +266,14 @@
           "title": "MinishLab/semble",
           "source": "GitHub",
           "url": "https://github.com/MinishLab/semble",
-          "meta": "6503 stars · updated Sat, 28 Nov 2026 18:30:00 UTC",
+          "meta": "6500 stars · updated Sat, 28 Nov 2026 18:30:00 UTC",
           "topics": [
             "Tool use",
             "Evaluation",
             "Coding agents"
           ],
           "publishedAt": "2026-04-06T14:56:45Z",
-          "score": 39730,
+          "score": 39712,
           "summary": "Fast and Accurate Code Search for Agents. Uses 99% fewer tokens than grep+read",
           "why": "This is a strong agent-engineering efficiency signal: giving coding agents semantic code search instead of grep-based token waste directly reduces cost and improves latency on every agent loop."
         },
@@ -271,15 +281,15 @@
           "title": "nexu-io/opengame",
           "source": "GitHub",
           "url": "https://github.com/nexu-io/opengame",
-          "meta": "2981 stars · updated Sat, 28 Nov 2026 19:58:42 UTC",
+          "meta": "3229 stars · updated Sun, 29 Nov 2026 12:29:38 UTC",
           "topics": [
             "Tool use",
             "Open weights",
             "Coding agents",
             "Interfaces"
           ],
-          "publishedAt": "2026-11-28T19:58:42Z",
-          "score": 18980,
+          "publishedAt": "2026-11-29T12:29:38Z",
+          "score": 20528,
           "summary": "The Super Game Agent — the Unity & Unreal for AI agents, with 100+ viral games to remix. Turn 20+ coding agents (Claude Code, Codex, DeepSeek, etc.) into a full-stack AI game studio. Build and publish 3D & mini-games to WeChat, Douyin, TikTok, Telegram, itch.io, and more.",
           "why": "The local/open-weight ecosystem keeps making serious agent workflows cheaper to run, inspect, and iterate."
         }
@@ -308,6 +318,16 @@
       ]
     },
     {
+      "topic": "Major labs",
+      "signalCount": 14,
+      "whyItMatters": "Major lab launches still reshape the practical design space for agent builders almost overnight.",
+      "signals": [
+        "Hacker News: Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
+        "OpenAI: How iFood scales coding agents across 15,000 repositories",
+        "OpenAI: Clay helps sales teams win with Codex and ChatGPT"
+      ]
+    },
+    {
       "topic": "Interfaces",
       "signalCount": 14,
       "whyItMatters": "Agent UX is moving beyond chat boxes — interface design is becoming part of the research frontier.",
@@ -325,16 +345,6 @@
         "Hacker News: Show HN: Brickie – Deploy sandboxes in your own AWS account",
         "GitHub: nexu-io/opengame",
         "GitHub: sol1560/Captae"
-      ]
-    },
-    {
-      "topic": "Major labs",
-      "signalCount": 13,
-      "whyItMatters": "Major lab launches still reshape the practical design space for agent builders almost overnight.",
-      "signals": [
-        "OpenAI: How iFood scales coding agents across 15,000 repositories",
-        "OpenAI: Clay helps sales teams win with Codex and ChatGPT",
-        "Google AI: How Gemini is changing the game for Golden State's organization and fans."
       ]
     },
     {
