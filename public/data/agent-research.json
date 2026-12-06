@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-05T16:55:18Z",
+  "generatedAt": "2026-12-06T01:32:59Z",
   "windowDays": 7,
   "summary": "This cycle says major labs are packaging agent workflows for broader adoption (Gemini Spark, Codex mobile), Codex keeps expanding — mobile, enterprise, and deeper agent-loop engineering. The deeper pattern is that agentic AI is being compressed, packaged, and made more inspectable at the same time.",
   "sourceStats": {
-    "items": 34,
+    "items": 49,
     "sources": {
-      "GitHub": 26,
+      "GitHub": 40,
       "Google AI": 1,
       "Hacker News": 3,
-      "OpenAI": 4
+      "OpenAI": 5
     }
   },
   "highlights": [
@@ -28,6 +28,20 @@
       "why": "The strongest practical signal right now is still better tooling around how models call, sequence, and recover from actions."
     },
     {
+      "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+      "publishedAt": "Sat, 05 Dec 2026 09:00:00 GMT",
+      "source": "OpenAI",
+      "meta": "Sat, 05 Dec 2026 09:00:00 GMT",
+      "topics": [
+        "Memory and state",
+        "Major labs"
+      ],
+      "score": 180,
+      "summary": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+      "why": "A lot of the quality gap in agents still comes down to state handling, durability, and clearer control flow."
+    },
+    {
       "title": "Intuit and OpenAI build NightFalcon to secure complex workflows",
       "url": "https://openai.com/business/customer-stories/intuit",
       "publishedAt": "Thu, 03 Dec 2026 14:00:00 GMT",
@@ -42,21 +56,6 @@
       "score": 180,
       "summary": "Intuit and OpenAI build NightFalcon to secure complex workflows",
       "why": "Agent UX is moving beyond chat boxes — interface design is becoming part of the research frontier."
-    },
-    {
-      "title": "OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots",
-      "url": "https://openai.com/index/expanding-our-salesforce-partnership",
-      "publishedAt": "Wed, 02 Dec 2026 01:05:00 GMT",
-      "source": "OpenAI",
-      "meta": "Wed, 02 Dec 2026 01:05:00 GMT",
-      "topics": [
-        "Tool use",
-        "Multi-agent workflows",
-        "Major labs"
-      ],
-      "score": 180,
-      "summary": "OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots",
-      "why": "The strongest practical signal right now is still better tooling around how models call, sequence, and recover from actions."
     },
     {
       "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
@@ -75,42 +74,45 @@
       "title": "A Visual Guide to Agent Harnesses",
       "source": "Hacker News",
       "url": "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses",
-      "meta": "458 pts · 81 comments",
+      "meta": "459 pts · 81 comments",
       "topics": [
         "Interfaces"
       ],
       "publishedAt": "2026-11-30T16:45:17Z",
-      "score": 1214,
+      "score": 1216,
       "summary": "",
       "why": "Agent UX is moving beyond chat boxes — interface design is becoming part of the research frontier."
+    },
+    {
+      "title": "google-gemini/gemini-cli",
+      "source": "GitHub",
+      "url": "https://github.com/google-gemini/gemini-cli",
+      "meta": "109671 stars · updated Sun, 06 Dec 2026 01:17:42 UTC",
+      "topics": [
+        "Tool use",
+        "Open weights",
+        "Major labs",
+        "Coding agents"
+      ],
+      "publishedAt": "2025-04-17T17:04:31Z",
+      "score": 688354,
+      "summary": "An open-source AI agent that brings the power of Gemini directly into your terminal.",
+      "why": "The local/open-weight ecosystem keeps making serious agent workflows cheaper to run, inspect, and iterate."
     },
     {
       "title": "wrong-nebula/forma",
       "source": "GitHub",
       "url": "https://github.com/wrong-nebula/forma",
-      "meta": "9166 stars · updated Sat, 05 Dec 2026 16:52:26 UTC",
+      "meta": "9840 stars · updated Sat, 05 Dec 2026 18:21:20 UTC",
       "topics": [
         "Tool use",
         "Coding agents",
         "Interfaces"
       ],
-      "publishedAt": "2026-12-05T16:52:26Z",
-      "score": 56634,
+      "publishedAt": "2026-12-05T18:21:20Z",
+      "score": 60790,
       "summary": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
       "why": "MCP keeps surfacing as the connective tissue for more grounded agent workflows — standard tool surfaces are still one of the cleanest leverage points in the stack."
-    },
-    {
-      "title": "sarvarbekabdupattoyev/dictator-win",
-      "source": "GitHub",
-      "url": "https://github.com/sarvarbekabdupattoyev/dictator-win",
-      "meta": "757 stars · updated Fri, 04 Dec 2026 12:32:42 UTC",
-      "topics": [
-        "Coding agents"
-      ],
-      "publishedAt": "2026-12-04T12:32:42Z",
-      "score": 4732,
-      "summary": "Dictator for Windows: an AI agent for your PC that types what you say. Dictation in any app, any model, Telegram under your rules.",
-      "why": "This is a live signal for where agent building is getting more real, usable, or weirdly interesting."
     }
   ],
   "sourceSections": [
@@ -118,6 +120,20 @@
       "key": "major-labs",
       "label": "Major labs",
       "items": [
+        {
+          "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+          "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
+          "publishedAt": "Sat, 05 Dec 2026 09:00:00 GMT",
+          "source": "OpenAI",
+          "meta": "Sat, 05 Dec 2026 09:00:00 GMT",
+          "topics": [
+            "Memory and state",
+            "Major labs"
+          ],
+          "score": 180,
+          "summary": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+          "why": "A lot of the quality gap in agents still comes down to state handling, durability, and clearer control flow."
+        },
         {
           "title": "Sierra completes 3 months of work in 2 days with Codex",
           "url": "https://openai.com/business/customer-stories/sierra-internal-ai-codex",
@@ -216,12 +232,12 @@
           "title": "A Visual Guide to Agent Harnesses",
           "source": "Hacker News",
           "url": "https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-agent-harnesses",
-          "meta": "458 pts · 81 comments",
+          "meta": "459 pts · 81 comments",
           "topics": [
             "Interfaces"
           ],
           "publishedAt": "2026-11-30T16:45:17Z",
-          "score": 1214,
+          "score": 1216,
           "summary": "",
           "why": "Agent UX is moving beyond chat boxes — interface design is becoming part of the research frontier."
         },
@@ -229,10 +245,10 @@
           "title": "Agent harnesses need their eBPF",
           "source": "Hacker News",
           "url": "https://ut-infraai.github.io/2026/12/01/agent-harnesses-need-their-ebpf/",
-          "meta": "297 pts · 97 comments",
+          "meta": "297 pts · 98 comments",
           "topics": [],
           "publishedAt": "2026-12-03T03:55:54Z",
-          "score": 940,
+          "score": 943,
           "summary": "",
           "why": "The comment volume makes this a good proxy for what technically engaged builders think is worth paying attention to."
         }
@@ -253,62 +269,66 @@
       "label": "GitHub",
       "items": [
         {
+          "title": "google-gemini/gemini-cli",
+          "source": "GitHub",
+          "url": "https://github.com/google-gemini/gemini-cli",
+          "meta": "109671 stars · updated Sun, 06 Dec 2026 01:17:42 UTC",
+          "topics": [
+            "Tool use",
+            "Open weights",
+            "Major labs",
+            "Coding agents"
+          ],
+          "publishedAt": "2025-04-17T17:04:31Z",
+          "score": 688354,
+          "summary": "An open-source AI agent that brings the power of Gemini directly into your terminal.",
+          "why": "The local/open-weight ecosystem keeps making serious agent workflows cheaper to run, inspect, and iterate."
+        },
+        {
           "title": "wrong-nebula/forma",
           "source": "GitHub",
           "url": "https://github.com/wrong-nebula/forma",
-          "meta": "9166 stars · updated Sat, 05 Dec 2026 16:52:26 UTC",
+          "meta": "9840 stars · updated Sat, 05 Dec 2026 18:21:20 UTC",
           "topics": [
             "Tool use",
             "Coding agents",
             "Interfaces"
           ],
-          "publishedAt": "2026-12-05T16:52:26Z",
-          "score": 56634,
+          "publishedAt": "2026-12-05T18:21:20Z",
+          "score": 60790,
           "summary": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
           "why": "MCP keeps surfacing as the connective tissue for more grounded agent workflows — standard tool surfaces are still one of the cleanest leverage points in the stack."
         },
         {
-          "title": "sarvarbekabdupattoyev/dictator-win",
+          "title": "LearningCircuit/local-deep-research",
           "source": "GitHub",
-          "url": "https://github.com/sarvarbekabdupattoyev/dictator-win",
-          "meta": "757 stars · updated Fri, 04 Dec 2026 12:32:42 UTC",
-          "topics": [
-            "Coding agents"
-          ],
-          "publishedAt": "2026-12-04T12:32:42Z",
-          "score": 4732,
-          "summary": "Dictator for Windows: an AI agent for your PC that types what you say. Dictation in any app, any model, Telegram under your rules.",
-          "why": "This is a live signal for where agent building is getting more real, usable, or weirdly interesting."
-        },
-        {
-          "title": "mocasus/unprompted",
-          "source": "GitHub",
-          "url": "https://github.com/mocasus/unprompted",
-          "meta": "670 stars · updated Sat, 05 Dec 2026 14:11:12 UTC",
+          "url": "https://github.com/LearningCircuit/local-deep-research",
+          "meta": "9740 stars · updated Sat, 05 Dec 2026 23:12:13 UTC",
           "topics": [
             "Tool use",
-            "Coding agents",
-            "Interfaces"
+            "Evaluation",
+            "Open weights",
+            "Major labs"
           ],
-          "publishedAt": "2026-12-05T14:11:12Z",
-          "score": 4242,
-          "summary": "Art-directed web design engine & anti-slop filter for AI coding agents: 7 WCAG-checked archetypes, Tailwind v4 & shadcn exporters, 67-check evidence gate + auto-fixer, and a 6-tool MCP server.",
-          "why": "MCP keeps surfacing as the connective tissue for more grounded agent workflows — standard tool surfaces are still one of the cleanest leverage points in the stack."
+          "publishedAt": "2025-02-09T15:41:32Z",
+          "score": 60496,
+          "summary": "~95% on SimpleQA (e.g. Qwen3.6-27B on a 3090). Supports all local and cloud LLMs (llama.cpp, Ollama, Google, ...). 10+ search engines - arXiv, PubMed, your private documents. Everything Local & Encrypted.",
+          "why": "The local/open-weight ecosystem keeps making serious agent workflows cheaper to run, inspect, and iterate."
         },
         {
-          "title": "JamesDimachkie/make-the-film",
+          "title": "MinishLab/semble",
           "source": "GitHub",
-          "url": "https://github.com/JamesDimachkie/make-the-film",
-          "meta": "564 stars · updated Sat, 05 Dec 2026 02:26:46 UTC",
+          "url": "https://github.com/MinishLab/semble",
+          "meta": "6526 stars · updated Sat, 05 Dec 2026 12:52:51 UTC",
           "topics": [
             "Tool use",
-            "Voice and multimodal",
+            "Evaluation",
             "Coding agents"
           ],
-          "publishedAt": "2026-12-05T02:26:46Z",
-          "score": 3674,
-          "summary": "Agent skill for coding agents making short films and motion pieces with synced picture and sound from an open brief",
-          "why": "The strongest practical signal right now is still better tooling around how models call, sequence, and recover from actions."
+          "publishedAt": "2026-04-06T14:56:45Z",
+          "score": 39868,
+          "summary": "Fast and Accurate Code Search for Agents. Uses 99% fewer tokens than grep+read",
+          "why": "This is a strong agent-engineering efficiency signal: giving coding agents semantic code search instead of grep-based token waste directly reduces cost and improves latency on every agent loop."
         }
       ]
     }
@@ -316,7 +336,7 @@
   "tangentRadar": [
     {
       "topic": "Tool use",
-      "signalCount": 20,
+      "signalCount": 27,
       "whyItMatters": "The strongest practical signal right now is still better tooling around how models call, sequence, and recover from actions.",
       "signals": [
         "OpenAI: Sierra completes 3 months of work in 2 days with Codex",
@@ -326,7 +346,7 @@
     },
     {
       "topic": "Coding agents",
-      "signalCount": 18,
+      "signalCount": 24,
       "whyItMatters": "The comment volume makes this a good proxy for what technically engaged builders think is worth paying attention to.",
       "signals": [
         "OpenAI: Sierra completes 3 months of work in 2 days with Codex",
@@ -336,7 +356,7 @@
     },
     {
       "topic": "Interfaces",
-      "signalCount": 16,
+      "signalCount": 20,
       "whyItMatters": "Agent UX is moving beyond chat boxes — interface design is becoming part of the research frontier.",
       "signals": [
         "Hacker News: A Visual Guide to Agent Harnesses",
@@ -346,27 +366,27 @@
     },
     {
       "topic": "Major labs",
-      "signalCount": 13,
+      "signalCount": 17,
       "whyItMatters": "Major lab launches still reshape the practical design space for agent builders almost overnight.",
       "signals": [
         "Hacker News: Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
-        "OpenAI: Sierra completes 3 months of work in 2 days with Codex",
-        "OpenAI: Intuit and OpenAI build NightFalcon to secure complex workflows"
+        "OpenAI: Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+        "OpenAI: Sierra completes 3 months of work in 2 days with Codex"
       ]
     },
     {
       "topic": "Open weights",
-      "signalCount": 11,
+      "signalCount": 16,
       "whyItMatters": "The local/open-weight ecosystem keeps making serious agent workflows cheaper to run, inspect, and iterate.",
       "signals": [
         "GitHub: stlin256/article-to-art",
-        "GitHub: QuantGeekDev/awesome-ai-archviz",
-        "GitHub: ethanplusai/designtaste"
+        "GitHub: Maheshwar-labs/Jarvis-Mark-AI-Assistant",
+        "GitHub: QuantGeekDev/awesome-ai-archviz"
       ]
     },
     {
       "topic": "Multi-agent workflows",
-      "signalCount": 8,
+      "signalCount": 10,
       "whyItMatters": "The comment volume makes this a good proxy for what technically engaged builders think is worth paying attention to.",
       "signals": [
         "OpenAI: Intuit and OpenAI build NightFalcon to secure complex workflows",
