@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-07T21:34:36Z",
+  "generatedAt": "2026-12-08T10:28:48Z",
   "windowDays": 7,
   "summary": "This cycle says major labs are packaging agent workflows for broader adoption (Gemini Spark, Codex mobile), Codex keeps expanding — mobile, enterprise, and deeper agent-loop engineering. The deeper pattern is that agentic AI is being compressed, packaged, and made more inspectable at the same time.",
   "sourceStats": {
-    "items": 50,
+    "items": 45,
     "sources": {
-      "GitHub": 44,
+      "GitHub": 39,
       "Hacker News": 1,
       "OpenAI": 5
     }
@@ -71,7 +71,7 @@
       "title": "google-gemini/gemini-cli",
       "source": "GitHub",
       "url": "https://github.com/google-gemini/gemini-cli",
-      "meta": "109744 stars · updated Mon, 07 Dec 2026 20:52:00 UTC",
+      "meta": "109768 stars · updated Tue, 08 Dec 2026 01:39:05 UTC",
       "topics": [
         "Tool use",
         "Open weights",
@@ -79,7 +79,7 @@
         "Coding agents"
       ],
       "publishedAt": "2025-04-17T17:04:31Z",
-      "score": 688816,
+      "score": 688972,
       "summary": "An open-source AI agent that brings the power of Gemini directly into your terminal.",
       "why": "The local/open-weight ecosystem keeps making serious agent workflows cheaper to run, inspect, and iterate."
     },
@@ -87,14 +87,14 @@
       "title": "wrong-nebula/sculta",
       "source": "GitHub",
       "url": "https://github.com/wrong-nebula/sculta",
-      "meta": "12586 stars · updated Mon, 07 Dec 2026 13:45:15 UTC",
+      "meta": "13322 stars · updated Tue, 08 Dec 2026 06:28:12 UTC",
       "topics": [
         "Tool use",
         "Coding agents",
         "Interfaces"
       ],
-      "publishedAt": "2026-12-07T13:45:15Z",
-      "score": 77714,
+      "publishedAt": "2026-12-08T06:28:12Z",
+      "score": 82270,
       "summary": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
       "why": "MCP keeps surfacing as the connective tissue for more grounded agent workflows — standard tool surfaces are still one of the cleanest leverage points in the stack."
     }
@@ -215,7 +215,7 @@
           "title": "google-gemini/gemini-cli",
           "source": "GitHub",
           "url": "https://github.com/google-gemini/gemini-cli",
-          "meta": "109744 stars · updated Mon, 07 Dec 2026 20:52:00 UTC",
+          "meta": "109768 stars · updated Tue, 08 Dec 2026 01:39:05 UTC",
           "topics": [
             "Tool use",
             "Open weights",
@@ -223,7 +223,7 @@
             "Coding agents"
           ],
           "publishedAt": "2025-04-17T17:04:31Z",
-          "score": 688816,
+          "score": 688972,
           "summary": "An open-source AI agent that brings the power of Gemini directly into your terminal.",
           "why": "The local/open-weight ecosystem keeps making serious agent workflows cheaper to run, inspect, and iterate."
         },
@@ -231,14 +231,14 @@
           "title": "wrong-nebula/sculta",
           "source": "GitHub",
           "url": "https://github.com/wrong-nebula/sculta",
-          "meta": "12586 stars · updated Mon, 07 Dec 2026 13:45:15 UTC",
+          "meta": "13322 stars · updated Tue, 08 Dec 2026 06:28:12 UTC",
           "topics": [
             "Tool use",
             "Coding agents",
             "Interfaces"
           ],
-          "publishedAt": "2026-12-07T13:45:15Z",
-          "score": 77714,
+          "publishedAt": "2026-12-08T06:28:12Z",
+          "score": 82270,
           "summary": "A 1.2 MB pure-Rust rewrite of headless Blender built for AI agents — 3D B-rep modeling engine, CLI, and MCP server",
           "why": "MCP keeps surfacing as the connective tissue for more grounded agent workflows — standard tool surfaces are still one of the cleanest leverage points in the stack."
         },
@@ -246,7 +246,7 @@
           "title": "LearningCircuit/local-deep-research",
           "source": "GitHub",
           "url": "https://github.com/LearningCircuit/local-deep-research",
-          "meta": "9760 stars · updated Mon, 07 Dec 2026 20:35:34 UTC",
+          "meta": "9762 stars · updated Tue, 08 Dec 2026 07:37:47 UTC",
           "topics": [
             "Tool use",
             "Evaluation",
@@ -254,7 +254,7 @@
             "Major labs"
           ],
           "publishedAt": "2025-02-09T15:41:32Z",
-          "score": 60628,
+          "score": 60642,
           "summary": "~95% on SimpleQA (e.g. Qwen3.6-27B on a 3090). Supports all local and cloud LLMs (llama.cpp, Ollama, Google, ...). 10+ search engines - arXiv, PubMed, your private documents. Everything Local & Encrypted.",
           "why": "The local/open-weight ecosystem keeps making serious agent workflows cheaper to run, inspect, and iterate."
         },
@@ -262,14 +262,14 @@
           "title": "MinishLab/semble",
           "source": "GitHub",
           "url": "https://github.com/MinishLab/semble",
-          "meta": "6536 stars · updated Sat, 05 Dec 2026 12:52:51 UTC",
+          "meta": "6538 stars · updated Sat, 05 Dec 2026 12:52:51 UTC",
           "topics": [
             "Tool use",
             "Evaluation",
             "Coding agents"
           ],
           "publishedAt": "2026-04-06T14:56:45Z",
-          "score": 39930,
+          "score": 39944,
           "summary": "Fast and Accurate Code Search for Agents. Uses 99% fewer tokens than grep+read",
           "why": "This is a strong agent-engineering efficiency signal: giving coding agents semantic code search instead of grep-based token waste directly reduces cost and improves latency on every agent loop."
         }
@@ -277,16 +277,6 @@
     }
   ],
   "tangentRadar": [
-    {
-      "topic": "Tool use",
-      "signalCount": 27,
-      "whyItMatters": "The strongest practical signal right now is still better tooling around how models call, sequence, and recover from actions.",
-      "signals": [
-        "OpenAI: Sierra completes 3 months of work in 2 days with Codex",
-        "OpenAI: Intuit and OpenAI build NightFalcon to secure complex workflows",
-        "OpenAI: OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots"
-      ]
-    },
     {
       "topic": "Coding agents",
       "signalCount": 24,
@@ -298,18 +288,18 @@
       ]
     },
     {
-      "topic": "Interfaces",
-      "signalCount": 19,
-      "whyItMatters": "Agent UX is moving beyond chat boxes — interface design is becoming part of the research frontier.",
+      "topic": "Tool use",
+      "signalCount": 23,
+      "whyItMatters": "The strongest practical signal right now is still better tooling around how models call, sequence, and recover from actions.",
       "signals": [
+        "OpenAI: Sierra completes 3 months of work in 2 days with Codex",
         "OpenAI: Intuit and OpenAI build NightFalcon to secure complex workflows",
-        "GitHub: wrong-nebula/sculta",
-        "GitHub: HITsz-TMG/last-mile-of-retrieval"
+        "OpenAI: OpenAI and Salesforce expand partnership to bring Salesforce workflows to ChatGPT and dots"
       ]
     },
     {
       "topic": "Open weights",
-      "signalCount": 19,
+      "signalCount": 18,
       "whyItMatters": "The local/open-weight ecosystem keeps making serious agent workflows cheaper to run, inspect, and iterate.",
       "signals": [
         "GitHub: sarvarbekabdupattoyev/dictator-win",
@@ -328,8 +318,18 @@
       ]
     },
     {
+      "topic": "Interfaces",
+      "signalCount": 17,
+      "whyItMatters": "Agent UX is moving beyond chat boxes — interface design is becoming part of the research frontier.",
+      "signals": [
+        "OpenAI: Intuit and OpenAI build NightFalcon to secure complex workflows",
+        "GitHub: wrong-nebula/sculta",
+        "GitHub: sai2fast/zword"
+      ]
+    },
+    {
       "topic": "Multi-agent workflows",
-      "signalCount": 11,
+      "signalCount": 8,
       "whyItMatters": "The comment volume makes this a good proxy for what technically engaged builders think is worth paying attention to.",
       "signals": [
         "OpenAI: Intuit and OpenAI build NightFalcon to secure complex workflows",
