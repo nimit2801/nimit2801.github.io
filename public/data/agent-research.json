@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-11T10:01:22Z",
+  "generatedAt": "2026-12-12T05:33:01Z",
   "windowDays": 7,
   "summary": "This cycle says major labs are packaging agent workflows for broader adoption (Gemini Spark, Codex mobile), Codex keeps expanding — mobile, enterprise, and deeper agent-loop engineering. The deeper pattern is that agentic AI is being compressed, packaged, and made more inspectable at the same time.",
   "sourceStats": {
-    "items": 45,
+    "items": 39,
     "sources": {
-      "GitHub": 41,
+      "GitHub": 36,
       "Google AI": 1,
       "Hacker News": 1,
-      "OpenAI": 2
+      "OpenAI": 1
     }
   },
   "highlights": [
@@ -29,20 +29,6 @@
       "why": "Agent UX is moving beyond chat boxes — interface design is becoming part of the research frontier."
     },
     {
-      "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
-      "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
-      "publishedAt": "Sat, 05 Dec 2026 09:00:00 GMT",
-      "source": "OpenAI",
-      "meta": "Sat, 05 Dec 2026 09:00:00 GMT",
-      "topics": [
-        "Memory and state",
-        "Major labs"
-      ],
-      "score": 180,
-      "summary": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
-      "why": "A lot of the quality gap in agents still comes down to state handling, durability, and clearer control flow."
-    },
-    {
       "title": "Try your Google AI Ultra plan in eligible coding agents",
       "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
       "publishedAt": "Wed, 09 Dec 2026 22:30:00 +0000",
@@ -61,7 +47,7 @@
       "title": "Show HN: A modeling kernel for architecture based on paper surfaces, built solo",
       "source": "Hacker News",
       "url": "https://commonplace-technologies.github.io/kernel/testbed/",
-      "meta": "15 pts · 7 comments",
+      "meta": "16 pts · 8 comments",
       "topics": [
         "Tool use",
         "Open weights",
@@ -69,7 +55,7 @@
         "Coding agents"
       ],
       "publishedAt": "2026-12-09T13:21:22Z",
-      "score": 126,
+      "score": 131,
       "summary": "Hi HN, My name is John, and I made a new geometry kernel specifically for architectural designers. I built it on my own over the last year, with a lot of help from coding agents. It is 100% TypeScript and runs fully in the browser (or Node). No native code, no wasm. I&#x27;m releasing it open source under Apache 2.0. There is a base kernel, an interoperability add-on for STEP import and export, and an MCP server to give LLMs direct access to the kernel. I&#x27;ve been working on 3D modeling tools for architects for over 25 years, including some modelers you&#x27;ve probably heard of. I&#x27;ve learned that, in the end, the user interface can only be as good, as intuitive, and as predictable as it needs to be if it sits on a solid geometric foundation: a geometry kernel. Geometry kernels have historically been hard problems to solve, and as a result there are very few of them in practical use today. ACIS, Parasolid, and the (amazing) OpenCASCADE are all very capable and mature, but were all designed with machined parts in mind. Machined parts abound with blends and fillets, and the vast majority of problem cases in existing kernels come from that kind of geometry. Buildings, on the other hand, have very few blends and fillets. Instead, buildings are mostly made from materials that arrive on the construction site in sheet form: plywood, glass, sheet metal for facades, and concrete formwork. So I focused on &#x27;paper surface&#x27; geometry instead. Surfaces you model in this kernel can be unfolded and saved as flat patterns that can be cut and reassembled. This kernel models flat, ruled, and developable surfaces best. It works with exact surfaces, not approximated triangle meshes. It has a flexible tolerance system, and it is honest about its limits. I am using AI extensively to manage the codebase, but all the design decisions (documented in the codebase) are mine. I have been working with architecture-scale modeling for a long time, so I am a bit opinionated about this. I couldn&#x27;t handle the testing surface alone without AI managing it for me. I&#x27;m looking for collaborators, critics, or people who can share problematic models (or modeling cases) that I can use to improve the kernel as it develops. I&#x27;m releasing this because I want to see other people build amazing new kinds of geometry modelers for architecture, design, or whatever they imagine! Try it in your browser: https:&#x2F;&#x2F;commonplace-technologies.github.io&#x2F;kernel&#x2F;testbed&#x2F; Repo: https:&#x2F;&#x2F;github.com&#x2F;commonplace-technologies&#x2F;kernel Docs: https:&#x2F;&#x2F;commonplace-technologies.github.io&#x2F;kernel&#x2F; Known limitations: https:&#x2F;&#x2F;github.com&#x2F;commonplace-technologies&#x2F;kernel&#x2F;blob&#x2F;main...",
       "why": "MCP keeps surfacing as the connective tissue for more grounded agent workflows — standard tool surfaces are still one of the cleanest leverage points in the stack."
     },
@@ -77,7 +63,7 @@
       "title": "google-gemini/gemini-cli",
       "source": "GitHub",
       "url": "https://github.com/google-gemini/gemini-cli",
-      "meta": "109896 stars · updated Fri, 11 Dec 2026 01:33:36 UTC",
+      "meta": "109909 stars · updated Sat, 12 Dec 2026 01:16:46 UTC",
       "topics": [
         "Tool use",
         "Open weights",
@@ -85,7 +71,7 @@
         "Coding agents"
       ],
       "publishedAt": "2025-04-17T17:04:31Z",
-      "score": 689784,
+      "score": 689868,
       "summary": "An open-source AI agent that brings the power of Gemini directly into your terminal.",
       "why": "The local/open-weight ecosystem keeps making serious agent workflows cheaper to run, inspect, and iterate."
     },
@@ -93,7 +79,7 @@
       "title": "LearningCircuit/local-deep-research",
       "source": "GitHub",
       "url": "https://github.com/LearningCircuit/local-deep-research",
-      "meta": "9776 stars · updated Fri, 11 Dec 2026 09:48:45 UTC",
+      "meta": "9779 stars · updated Sat, 12 Dec 2026 00:54:59 UTC",
       "topics": [
         "Tool use",
         "Evaluation",
@@ -101,7 +87,7 @@
         "Major labs"
       ],
       "publishedAt": "2025-02-09T15:41:32Z",
-      "score": 60746,
+      "score": 60770,
       "summary": "~95% on SimpleQA (e.g. Qwen3.6-27B on a 3090). Supports all local and cloud LLMs (llama.cpp, Ollama, Google, ...). 10+ search engines - arXiv, PubMed, your private documents. Everything Local & Encrypted.",
       "why": "The local/open-weight ecosystem keeps making serious agent workflows cheaper to run, inspect, and iterate."
     }
@@ -128,20 +114,6 @@
           "why": "Agent UX is moving beyond chat boxes — interface design is becoming part of the research frontier."
         },
         {
-          "title": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
-          "url": "https://openai.com/index/joint-statement-recent-advances-cryptography",
-          "publishedAt": "Sat, 05 Dec 2026 09:00:00 GMT",
-          "source": "OpenAI",
-          "meta": "Sat, 05 Dec 2026 09:00:00 GMT",
-          "topics": [
-            "Memory and state",
-            "Major labs"
-          ],
-          "score": 180,
-          "summary": "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
-          "why": "A lot of the quality gap in agents still comes down to state handling, durability, and clearer control flow."
-        },
-        {
           "title": "Try your Google AI Ultra plan in eligible coding agents",
           "url": "https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/",
           "publishedAt": "Wed, 09 Dec 2026 22:30:00 +0000",
@@ -166,7 +138,7 @@
           "title": "Show HN: A modeling kernel for architecture based on paper surfaces, built solo",
           "source": "Hacker News",
           "url": "https://commonplace-technologies.github.io/kernel/testbed/",
-          "meta": "15 pts · 7 comments",
+          "meta": "16 pts · 8 comments",
           "topics": [
             "Tool use",
             "Open weights",
@@ -174,7 +146,7 @@
             "Coding agents"
           ],
           "publishedAt": "2026-12-09T13:21:22Z",
-          "score": 126,
+          "score": 131,
           "summary": "Hi HN, My name is John, and I made a new geometry kernel specifically for architectural designers. I built it on my own over the last year, with a lot of help from coding agents. It is 100% TypeScript and runs fully in the browser (or Node). No native code, no wasm. I&#x27;m releasing it open source under Apache 2.0. There is a base kernel, an interoperability add-on for STEP import and export, and an MCP server to give LLMs direct access to the kernel. I&#x27;ve been working on 3D modeling tools for architects for over 25 years, including some modelers you&#x27;ve probably heard of. I&#x27;ve learned that, in the end, the user interface can only be as good, as intuitive, and as predictable as it needs to be if it sits on a solid geometric foundation: a geometry kernel. Geometry kernels have historically been hard problems to solve, and as a result there are very few of them in practical use today. ACIS, Parasolid, and the (amazing) OpenCASCADE are all very capable and mature, but were all designed with machined parts in mind. Machined parts abound with blends and fillets, and the vast majority of problem cases in existing kernels come from that kind of geometry. Buildings, on the other hand, have very few blends and fillets. Instead, buildings are mostly made from materials that arrive on the construction site in sheet form: plywood, glass, sheet metal for facades, and concrete formwork. So I focused on &#x27;paper surface&#x27; geometry instead. Surfaces you model in this kernel can be unfolded and saved as flat patterns that can be cut and reassembled. This kernel models flat, ruled, and developable surfaces best. It works with exact surfaces, not approximated triangle meshes. It has a flexible tolerance system, and it is honest about its limits. I am using AI extensively to manage the codebase, but all the design decisions (documented in the codebase) are mine. I have been working with architecture-scale modeling for a long time, so I am a bit opinionated about this. I couldn&#x27;t handle the testing surface alone without AI managing it for me. I&#x27;m looking for collaborators, critics, or people who can share problematic models (or modeling cases) that I can use to improve the kernel as it develops. I&#x27;m releasing this because I want to see other people build amazing new kinds of geometry modelers for architecture, design, or whatever they imagine! Try it in your browser: https:&#x2F;&#x2F;commonplace-technologies.github.io&#x2F;kernel&#x2F;testbed&#x2F; Repo: https:&#x2F;&#x2F;github.com&#x2F;commonplace-technologies&#x2F;kernel Docs: https:&#x2F;&#x2F;commonplace-technologies.github.io&#x2F;kernel&#x2F; Known limitations: https:&#x2F;&#x2F;github.com&#x2F;commonplace-technologies&#x2F;kernel&#x2F;blob&#x2F;main...",
           "why": "MCP keeps surfacing as the connective tissue for more grounded agent workflows — standard tool surfaces are still one of the cleanest leverage points in the stack."
         }
@@ -198,7 +170,7 @@
           "title": "google-gemini/gemini-cli",
           "source": "GitHub",
           "url": "https://github.com/google-gemini/gemini-cli",
-          "meta": "109896 stars · updated Fri, 11 Dec 2026 01:33:36 UTC",
+          "meta": "109909 stars · updated Sat, 12 Dec 2026 01:16:46 UTC",
           "topics": [
             "Tool use",
             "Open weights",
@@ -206,7 +178,7 @@
             "Coding agents"
           ],
           "publishedAt": "2025-04-17T17:04:31Z",
-          "score": 689784,
+          "score": 689868,
           "summary": "An open-source AI agent that brings the power of Gemini directly into your terminal.",
           "why": "The local/open-weight ecosystem keeps making serious agent workflows cheaper to run, inspect, and iterate."
         },
@@ -214,7 +186,7 @@
           "title": "LearningCircuit/local-deep-research",
           "source": "GitHub",
           "url": "https://github.com/LearningCircuit/local-deep-research",
-          "meta": "9776 stars · updated Fri, 11 Dec 2026 09:48:45 UTC",
+          "meta": "9779 stars · updated Sat, 12 Dec 2026 00:54:59 UTC",
           "topics": [
             "Tool use",
             "Evaluation",
@@ -222,7 +194,7 @@
             "Major labs"
           ],
           "publishedAt": "2025-02-09T15:41:32Z",
-          "score": 60746,
+          "score": 60770,
           "summary": "~95% on SimpleQA (e.g. Qwen3.6-27B on a 3090). Supports all local and cloud LLMs (llama.cpp, Ollama, Google, ...). 10+ search engines - arXiv, PubMed, your private documents. Everything Local & Encrypted.",
           "why": "The local/open-weight ecosystem keeps making serious agent workflows cheaper to run, inspect, and iterate."
         },
@@ -230,29 +202,30 @@
           "title": "MinishLab/semble",
           "source": "GitHub",
           "url": "https://github.com/MinishLab/semble",
-          "meta": "6556 stars · updated Sat, 05 Dec 2026 12:52:51 UTC",
+          "meta": "6560 stars · updated Fri, 11 Dec 2026 12:58:54 UTC",
           "topics": [
             "Tool use",
             "Evaluation",
             "Coding agents"
           ],
           "publishedAt": "2026-04-06T14:56:45Z",
-          "score": 40052,
+          "score": 40076,
           "summary": "Fast and Accurate Code Search for Agents. Uses 99% fewer tokens than grep+read",
           "why": "This is a strong agent-engineering efficiency signal: giving coding agents semantic code search instead of grep-based token waste directly reduces cost and improves latency on every agent loop."
         },
         {
-          "title": "RitOnchain/awesome-claude-trading",
+          "title": "51bodila/all-uncensored-ai",
           "source": "GitHub",
-          "url": "https://github.com/RitOnchain/awesome-claude-trading",
-          "meta": "4269 stars · updated Wed, 09 Dec 2026 10:21:23 UTC",
+          "url": "https://github.com/51bodila/all-uncensored-ai",
+          "meta": "5209 stars · updated Thu, 10 Dec 2026 23:26:39 UTC",
           "topics": [
+            "Open weights",
             "Coding agents"
           ],
-          "publishedAt": "2026-12-09T10:21:23Z",
-          "score": 27064,
-          "summary": "Curated list of awesome Claude trading resources.",
-          "why": "This is a live signal for where agent building is getting more real, usable, or weirdly interesting."
+          "publishedAt": "2026-12-10T23:26:39Z",
+          "score": 32458,
+          "summary": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
+          "why": "The local/open-weight ecosystem keeps making serious agent workflows cheaper to run, inspect, and iterate."
         }
       ]
     }
@@ -260,7 +233,7 @@
   "tangentRadar": [
     {
       "topic": "Coding agents",
-      "signalCount": 29,
+      "signalCount": 26,
       "whyItMatters": "The comment volume makes this a good proxy for what technically engaged builders think is worth paying attention to.",
       "signals": [
         "Hacker News: Show HN: A modeling kernel for architecture based on paper surfaces, built solo",
@@ -280,7 +253,7 @@
     },
     {
       "topic": "Open weights",
-      "signalCount": 21,
+      "signalCount": 16,
       "whyItMatters": "The local/open-weight ecosystem keeps making serious agent workflows cheaper to run, inspect, and iterate.",
       "signals": [
         "Hacker News: Show HN: A modeling kernel for architecture based on paper surfaces, built solo",
@@ -290,12 +263,12 @@
     },
     {
       "topic": "Major labs",
-      "signalCount": 20,
+      "signalCount": 15,
       "whyItMatters": "Major lab launches still reshape the practical design space for agent builders almost overnight.",
       "signals": [
         "Hacker News: Show HN: A modeling kernel for architecture based on paper surfaces, built solo",
         "OpenAI: Perplexity builds and secures AI search with Codex and Daybreak",
-        "OpenAI: Joint statement from OpenAI and Anthropic on recent advances in cryptography"
+        "Google AI: Try your Google AI Ultra plan in eligible coding agents"
       ]
     },
     {
@@ -305,17 +278,17 @@
       "signals": [
         "GitHub: QuarkLocksmithDetect/AI-Engineering-Lab",
         "GitHub: raingracklegive/AI-Engineering-Workshop",
-        "GitHub: wrong-nebula/bonedry"
+        "GitHub: Hazrat-Ali9/Agentic-Development"
       ]
     },
     {
       "topic": "Interfaces",
-      "signalCount": 10,
+      "signalCount": 7,
       "whyItMatters": "Agent UX is moving beyond chat boxes — interface design is becoming part of the research frontier.",
       "signals": [
         "OpenAI: Perplexity builds and secures AI search with Codex and Daybreak",
-        "GitHub: sai2fast/zword",
-        "GitHub: Misakago/langcore-live2d-studio"
+        "GitHub: Misakago/langcore-live2d-studio",
+        "GitHub: sai2fast/zword"
       ]
     }
   ],
