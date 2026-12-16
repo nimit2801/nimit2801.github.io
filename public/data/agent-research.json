@@ -1,47 +1,17 @@
 {
-  "generatedAt": "2026-12-16T03:34:41Z",
+  "generatedAt": "2026-12-16T15:11:59Z",
   "windowDays": 7,
   "summary": "This cycle says major labs are packaging agent workflows for broader adoption (Gemini Spark, Codex mobile), Codex keeps expanding — mobile, enterprise, and deeper agent-loop engineering. The deeper pattern is that agentic AI is being compressed, packaged, and made more inspectable at the same time.",
   "sourceStats": {
-    "items": 47,
+    "items": 49,
     "sources": {
-      "GitHub": 39,
+      "GitHub": 42,
       "Google AI": 3,
-      "Hacker News": 2,
+      "Hacker News": 1,
       "OpenAI": 3
     }
   },
   "highlights": [
-    {
-      "title": "Ollive AI keeps agents in check with the Decisions API and Codex",
-      "url": "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
-      "publishedAt": "Mon, 14 Dec 2026 00:00:00 GMT",
-      "source": "OpenAI",
-      "meta": "Mon, 14 Dec 2026 00:00:00 GMT",
-      "topics": [
-        "Tool use",
-        "Major labs",
-        "Coding agents"
-      ],
-      "score": 180,
-      "summary": "Ollive AI keeps agents in check with the Decisions API and Codex",
-      "why": "The strongest practical signal right now is still better tooling around how models call, sequence, and recover from actions."
-    },
-    {
-      "title": "At CodeRabbit, a designer turns ideas into software with Codex",
-      "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
-      "publishedAt": "Mon, 14 Dec 2026 00:00:00 GMT",
-      "source": "OpenAI",
-      "meta": "Mon, 14 Dec 2026 00:00:00 GMT",
-      "topics": [
-        "Tool use",
-        "Major labs",
-        "Coding agents"
-      ],
-      "score": 180,
-      "summary": "At CodeRabbit, a designer turns ideas into software with Codex",
-      "why": "The strongest practical signal right now is still better tooling around how models call, sequence, and recover from actions."
-    },
     {
       "title": "How teams across MIXI build software with Codex",
       "url": "https://openai.com/business/customer-stories/mixi-codex",
@@ -59,10 +29,40 @@
       "why": "Agent UX is moving beyond chat boxes — interface design is becoming part of the research frontier."
     },
     {
+      "title": "At CodeRabbit, a designer turns ideas into software with Codex",
+      "url": "https://openai.com/business/customer-stories/coderabbit-design-production-codex",
+      "publishedAt": "Mon, 14 Dec 2026 00:00:00 GMT",
+      "source": "OpenAI",
+      "meta": "Mon, 14 Dec 2026 00:00:00 GMT",
+      "topics": [
+        "Tool use",
+        "Major labs",
+        "Coding agents"
+      ],
+      "score": 180,
+      "summary": "At CodeRabbit, a designer turns ideas into software with Codex",
+      "why": "The strongest practical signal right now is still better tooling around how models call, sequence, and recover from actions."
+    },
+    {
+      "title": "Ollive AI keeps agents in check with the Decisions API and Codex",
+      "url": "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
+      "publishedAt": "Mon, 14 Dec 2026 00:00:00 GMT",
+      "source": "OpenAI",
+      "meta": "Mon, 14 Dec 2026 00:00:00 GMT",
+      "topics": [
+        "Tool use",
+        "Major labs",
+        "Coding agents"
+      ],
+      "score": 180,
+      "summary": "Ollive AI keeps agents in check with the Decisions API and Codex",
+      "why": "The strongest practical signal right now is still better tooling around how models call, sequence, and recover from actions."
+    },
+    {
       "title": "Show HN: Dedalus Machines – Putting the E back in EC2",
       "source": "Hacker News",
       "url": "https://news.ycombinator.com/item?id=50905886",
-      "meta": "102 pts · 52 comments",
+      "meta": "126 pts · 58 comments",
       "topics": [
         "Memory and state",
         "Open weights",
@@ -70,31 +70,15 @@
         "Infra and retrieval"
       ],
       "publishedAt": "2026-12-15T15:10:39Z",
-      "score": 415,
+      "score": 481,
       "summary": "When I was young and naïve, I was in love with AWS Lambda. Only billed when it&#x27;s used. Super cheap when billed. Then I got older, lost the rosy glasses, and started asking it for things. No root access? Fine, I&#x27;ll live. No Docker? Really?? Nothing can run longer than 15 minutes? Seriously!? I can&#x27;t even write a file outside &#x2F;tmp? Come on! And keeping that file around until tomorrow takes a VPC, a security group and a mount target? There&#x27;s gotta be an easier way... So I went back to EC2. A real computer, finally. But it&#x27;s a fixed size, and scaling up requires a PhD in distributed systems. I was told to use an Auto Scaling Group (which, it turns out, scales by adding more machines, not by growing the one I have). So I learned ECS, where I got less control for more money. Boooo... Then Fargate. WTF is a Fargate?? Then EKS. Do I really need fucking Kubernetes for a weekend project?? Then Elastic Beanstalk. Am I in Jack and the Beanstalk now? Fee-fi-fo-fum. Scaling down is a research project. The disk is either instance storage, which is fixed and dies with the box, or an EBS volume, which comes with ALLLL the pain of yet another AWS service and its weird rules. It grows, but only once every six hours, and then I still have to resize the filesystem by hand. I learned that one the hard way when my production database needed to auto-resize twice in under six hours and couldn&#x27;t. The managing team told me to kick rocks, and production was bricked for hours over something that should have been a cloud primitive from the get-go. And the disk never shrinks. To shrink your disk, you have to make a NEW smaller volume, copy every byte over and swap the disks. I pay for every GB I provisioned, not every GB I use. Well, until two weeks ago, when AWS launched Adaptive Volumes that bill for what&#x27;s actually stored. But only if my OS sends TRIM. And only on big volumes, because under 250 GB they cost more. And the free baseline IOPS are gone, so now I pay for those separately. And the full savings need a detach and reattach, which for a boot disk means stopping the instance. And they can&#x27;t be Multi-AZ, which launched the same day. WTF!? So I gave up and kept my one little EC2 box. I could turn it off at night, but now I need to wait for it to boot every morning. I just checked before writing this to remind myself: it&#x27;s not usable until TWO FUCKING MINUTES after I make the API call. Dozens of seconds for each new box is not gonna cut it for my quadrillion agents. So I left my EC2 box on, but every month that dastardly AWS bill makes me wanna cry. What I actually wanted was a computer that acts like Lambda when nothing is running on it and like EC2 when something is. When I&#x27;m not using it, it should cost nothing. When I&#x27;m using it, especially for serious workloads, it should be a real Linux box with root access. And properly virtualized, with its own kernel. And a disk that&#x27;s still there tomorrow. Or in ten years. And a disk that automatically grows when it fills up, without me having to babysit it. And if the disk can resize, might as well resize the CPU and RAM too! This should all happen live, and ideally instantly, without needing to reboot, and without me incidentally getting an AWS certification. We&#x27;re in the cloud for cryin&#x27; out loud. Whatever happened to the virtualization I used to know and love!? The E in EC2 literally stands for Elastic. Surprisingly, this primitive I wanted didn&#x27;t exist. So I built it. I&#x27;m calling it a Dedalus Machine, or a DM for short. It sleeps when idle and wakes in milliseconds with all of your files still there. CPU, RAM and storage resize live, no reboot. And it&#x27;s a real VM with its own kernel, root, Docker and &#x2F;dev&#x2F;kvm, so yes, DMs inside your DM. Here&#x27;s how it works... I took inspiration from the database folks and disaggregated the compute layer from the storage layer. This was actually non-trivial to realize, so I will save you the months of deep thinking. Sun Micro used to say \"The network is the computer\" (Cloudflare owns that trademark now, lol). Actually, it turns out that the disk is the computer. Writes land in a local journal at local-disk speed before they get checkpointed off the host (WAL blocks over S3 pattern). To make this all work, my team and I (invented and) use dedalusfs, a 100% POSIX-compliant filesystem backed by object storage with no disk underneath it at all. DMs run either dedalusfs or a plain block device (ext4, xfs, btrfs, APFS, your pick). The compute can come and go while your files stay put, safe and sound in S3’s 11 nines of durability. Btw, we learned the hard way not to use FUSE (if you use FUSE, I pray for you). Engineering all of this is a story for another day and deserves a separate post in its own right. When a DM is idle, it goes to sleep and stops using CPU and RAM. When something pokes it, the DM will wake up in milliseconds with all of your files still there. Independent of disk size! This is because the disk isn&#x27;t welded to the box. In fact, this box can live in a different AZ, region, or even cloud, and can migrate to and from each. But that&#x27;s yet again another story for another day. Because everything is separated, CPU, RAM and storage can all resize while the DM is running, without a reboot, with storage holding up to however much S3 will let me put in it (read: infinite). And if the host dies, the DM automatically comes back on a new host at its last committed filesystem state, which was safely stored in object storage. Under the hood, the compute engine is powered by a real VM with its own kernel, root, Docker, Docker-in-Docker and &#x2F;dev&#x2F;kvm, so yes, you can run VMs inside your VM. Or, might I say, DMs inside your DM. I got 99 problems, but the E ain&#x27;t one. Now my only problem is agents sliding into my DMs. Take one for a spin at https:&#x2F;&#x2F;dedaluslabs.ai . Docs at https:&#x2F;&#x2F;docs.dedaluslabs.ai . Let me know what you think!",
       "why": "The local/open-weight ecosystem keeps making serious agent workflows cheaper to run, inspect, and iterate."
-    },
-    {
-      "title": "Show HN: A modeling kernel for architecture based on paper surfaces, built solo",
-      "source": "Hacker News",
-      "url": "https://commonplace-technologies.github.io/kernel/testbed/",
-      "meta": "16 pts · 8 comments",
-      "topics": [
-        "Tool use",
-        "Open weights",
-        "Major labs",
-        "Coding agents"
-      ],
-      "publishedAt": "2026-12-09T13:21:22Z",
-      "score": 131,
-      "summary": "Hi HN, My name is John, and I made a new geometry kernel specifically for architectural designers. I built it on my own over the last year, with a lot of help from coding agents. It is 100% TypeScript and runs fully in the browser (or Node). No native code, no wasm. I&#x27;m releasing it open source under Apache 2.0. There is a base kernel, an interoperability add-on for STEP import and export, and an MCP server to give LLMs direct access to the kernel. I&#x27;ve been working on 3D modeling tools for architects for over 25 years, including some modelers you&#x27;ve probably heard of. I&#x27;ve learned that, in the end, the user interface can only be as good, as intuitive, and as predictable as it needs to be if it sits on a solid geometric foundation: a geometry kernel. Geometry kernels have historically been hard problems to solve, and as a result there are very few of them in practical use today. ACIS, Parasolid, and the (amazing) OpenCASCADE are all very capable and mature, but were all designed with machined parts in mind. Machined parts abound with blends and fillets, and the vast majority of problem cases in existing kernels come from that kind of geometry. Buildings, on the other hand, have very few blends and fillets. Instead, buildings are mostly made from materials that arrive on the construction site in sheet form: plywood, glass, sheet metal for facades, and concrete formwork. So I focused on &#x27;paper surface&#x27; geometry instead. Surfaces you model in this kernel can be unfolded and saved as flat patterns that can be cut and reassembled. This kernel models flat, ruled, and developable surfaces best. It works with exact surfaces, not approximated triangle meshes. It has a flexible tolerance system, and it is honest about its limits. I am using AI extensively to manage the codebase, but all the design decisions (documented in the codebase) are mine. I have been working with architecture-scale modeling for a long time, so I am a bit opinionated about this. I couldn&#x27;t handle the testing surface alone without AI managing it for me. I&#x27;m looking for collaborators, critics, or people who can share problematic models (or modeling cases) that I can use to improve the kernel as it develops. I&#x27;m releasing this because I want to see other people build amazing new kinds of geometry modelers for architecture, design, or whatever they imagine! Try it in your browser: https:&#x2F;&#x2F;commonplace-technologies.github.io&#x2F;kernel&#x2F;testbed&#x2F; Repo: https:&#x2F;&#x2F;github.com&#x2F;commonplace-technologies&#x2F;kernel Docs: https:&#x2F;&#x2F;commonplace-technologies.github.io&#x2F;kernel&#x2F; Known limitations: https:&#x2F;&#x2F;github.com&#x2F;commonplace-technologies&#x2F;kernel&#x2F;blob&#x2F;main...",
-      "why": "MCP keeps surfacing as the connective tissue for more grounded agent workflows — standard tool surfaces are still one of the cleanest leverage points in the stack."
     },
     {
       "title": "google-gemini/gemini-cli",
       "source": "GitHub",
       "url": "https://github.com/google-gemini/gemini-cli",
-      "meta": "110012 stars · updated Wed, 16 Dec 2026 01:12:03 UTC",
+      "meta": "110033 stars · updated Wed, 16 Dec 2026 05:10:32 UTC",
       "topics": [
         "Tool use",
         "Open weights",
@@ -102,24 +86,24 @@
         "Coding agents"
       ],
       "publishedAt": "2025-04-17T17:04:31Z",
-      "score": 690546,
+      "score": 690684,
       "summary": "An open-source AI agent that brings the power of Gemini directly into your terminal.",
       "why": "The local/open-weight ecosystem keeps making serious agent workflows cheaper to run, inspect, and iterate."
     },
     {
-      "title": "LearningCircuit/local-deep-research",
+      "title": "walidboulanouar/freefall",
       "source": "GitHub",
-      "url": "https://github.com/LearningCircuit/local-deep-research",
-      "meta": "9801 stars · updated Wed, 16 Dec 2026 03:29:26 UTC",
+      "url": "https://github.com/walidboulanouar/freefall",
+      "meta": "15064 stars · updated Wed, 16 Dec 2026 14:14:42 UTC",
       "topics": [
         "Tool use",
-        "Evaluation",
+        "Voice and multimodal",
         "Open weights",
         "Major labs"
       ],
-      "publishedAt": "2025-02-09T15:41:32Z",
-      "score": 60916,
-      "summary": "~95% on SimpleQA (e.g. Qwen3.6-27B on a 3090). Supports all local and cloud LLMs (llama.cpp, Ollama, Google, ...). 10+ search engines - arXiv, PubMed, your private documents. Everything Local & Encrypted.",
+      "publishedAt": "2026-12-16T14:14:42Z",
+      "score": 95884,
+      "summary": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
       "why": "The local/open-weight ecosystem keeps making serious agent workflows cheaper to run, inspect, and iterate."
     }
   ],
@@ -129,19 +113,20 @@
       "label": "Major labs",
       "items": [
         {
-          "title": "Ollive AI keeps agents in check with the Decisions API and Codex",
-          "url": "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
+          "title": "How teams across MIXI build software with Codex",
+          "url": "https://openai.com/business/customer-stories/mixi-codex",
           "publishedAt": "Mon, 14 Dec 2026 00:00:00 GMT",
           "source": "OpenAI",
           "meta": "Mon, 14 Dec 2026 00:00:00 GMT",
           "topics": [
             "Tool use",
             "Major labs",
-            "Coding agents"
+            "Coding agents",
+            "Interfaces"
           ],
           "score": 180,
-          "summary": "Ollive AI keeps agents in check with the Decisions API and Codex",
-          "why": "The strongest practical signal right now is still better tooling around how models call, sequence, and recover from actions."
+          "summary": "How teams across MIXI build software with Codex",
+          "why": "Agent UX is moving beyond chat boxes — interface design is becoming part of the research frontier."
         },
         {
           "title": "At CodeRabbit, a designer turns ideas into software with Codex",
@@ -159,20 +144,19 @@
           "why": "The strongest practical signal right now is still better tooling around how models call, sequence, and recover from actions."
         },
         {
-          "title": "How teams across MIXI build software with Codex",
-          "url": "https://openai.com/business/customer-stories/mixi-codex",
+          "title": "Ollive AI keeps agents in check with the Decisions API and Codex",
+          "url": "https://openai.com/business/customer-stories/ollive-ai-decisions-api",
           "publishedAt": "Mon, 14 Dec 2026 00:00:00 GMT",
           "source": "OpenAI",
           "meta": "Mon, 14 Dec 2026 00:00:00 GMT",
           "topics": [
             "Tool use",
             "Major labs",
-            "Coding agents",
-            "Interfaces"
+            "Coding agents"
           ],
           "score": 180,
-          "summary": "How teams across MIXI build software with Codex",
-          "why": "Agent UX is moving beyond chat boxes — interface design is becoming part of the research frontier."
+          "summary": "Ollive AI keeps agents in check with the Decisions API and Codex",
+          "why": "The strongest practical signal right now is still better tooling around how models call, sequence, and recover from actions."
         },
         {
           "title": "A more helpful creative agent in Google Flow",
@@ -226,7 +210,7 @@
           "title": "Show HN: Dedalus Machines – Putting the E back in EC2",
           "source": "Hacker News",
           "url": "https://news.ycombinator.com/item?id=50905886",
-          "meta": "102 pts · 52 comments",
+          "meta": "126 pts · 58 comments",
           "topics": [
             "Memory and state",
             "Open weights",
@@ -234,25 +218,9 @@
             "Infra and retrieval"
           ],
           "publishedAt": "2026-12-15T15:10:39Z",
-          "score": 415,
+          "score": 481,
           "summary": "When I was young and naïve, I was in love with AWS Lambda. Only billed when it&#x27;s used. Super cheap when billed. Then I got older, lost the rosy glasses, and started asking it for things. No root access? Fine, I&#x27;ll live. No Docker? Really?? Nothing can run longer than 15 minutes? Seriously!? I can&#x27;t even write a file outside &#x2F;tmp? Come on! And keeping that file around until tomorrow takes a VPC, a security group and a mount target? There&#x27;s gotta be an easier way... So I went back to EC2. A real computer, finally. But it&#x27;s a fixed size, and scaling up requires a PhD in distributed systems. I was told to use an Auto Scaling Group (which, it turns out, scales by adding more machines, not by growing the one I have). So I learned ECS, where I got less control for more money. Boooo... Then Fargate. WTF is a Fargate?? Then EKS. Do I really need fucking Kubernetes for a weekend project?? Then Elastic Beanstalk. Am I in Jack and the Beanstalk now? Fee-fi-fo-fum. Scaling down is a research project. The disk is either instance storage, which is fixed and dies with the box, or an EBS volume, which comes with ALLLL the pain of yet another AWS service and its weird rules. It grows, but only once every six hours, and then I still have to resize the filesystem by hand. I learned that one the hard way when my production database needed to auto-resize twice in under six hours and couldn&#x27;t. The managing team told me to kick rocks, and production was bricked for hours over something that should have been a cloud primitive from the get-go. And the disk never shrinks. To shrink your disk, you have to make a NEW smaller volume, copy every byte over and swap the disks. I pay for every GB I provisioned, not every GB I use. Well, until two weeks ago, when AWS launched Adaptive Volumes that bill for what&#x27;s actually stored. But only if my OS sends TRIM. And only on big volumes, because under 250 GB they cost more. And the free baseline IOPS are gone, so now I pay for those separately. And the full savings need a detach and reattach, which for a boot disk means stopping the instance. And they can&#x27;t be Multi-AZ, which launched the same day. WTF!? So I gave up and kept my one little EC2 box. I could turn it off at night, but now I need to wait for it to boot every morning. I just checked before writing this to remind myself: it&#x27;s not usable until TWO FUCKING MINUTES after I make the API call. Dozens of seconds for each new box is not gonna cut it for my quadrillion agents. So I left my EC2 box on, but every month that dastardly AWS bill makes me wanna cry. What I actually wanted was a computer that acts like Lambda when nothing is running on it and like EC2 when something is. When I&#x27;m not using it, it should cost nothing. When I&#x27;m using it, especially for serious workloads, it should be a real Linux box with root access. And properly virtualized, with its own kernel. And a disk that&#x27;s still there tomorrow. Or in ten years. And a disk that automatically grows when it fills up, without me having to babysit it. And if the disk can resize, might as well resize the CPU and RAM too! This should all happen live, and ideally instantly, without needing to reboot, and without me incidentally getting an AWS certification. We&#x27;re in the cloud for cryin&#x27; out loud. Whatever happened to the virtualization I used to know and love!? The E in EC2 literally stands for Elastic. Surprisingly, this primitive I wanted didn&#x27;t exist. So I built it. I&#x27;m calling it a Dedalus Machine, or a DM for short. It sleeps when idle and wakes in milliseconds with all of your files still there. CPU, RAM and storage resize live, no reboot. And it&#x27;s a real VM with its own kernel, root, Docker and &#x2F;dev&#x2F;kvm, so yes, DMs inside your DM. Here&#x27;s how it works... I took inspiration from the database folks and disaggregated the compute layer from the storage layer. This was actually non-trivial to realize, so I will save you the months of deep thinking. Sun Micro used to say \"The network is the computer\" (Cloudflare owns that trademark now, lol). Actually, it turns out that the disk is the computer. Writes land in a local journal at local-disk speed before they get checkpointed off the host (WAL blocks over S3 pattern). To make this all work, my team and I (invented and) use dedalusfs, a 100% POSIX-compliant filesystem backed by object storage with no disk underneath it at all. DMs run either dedalusfs or a plain block device (ext4, xfs, btrfs, APFS, your pick). The compute can come and go while your files stay put, safe and sound in S3’s 11 nines of durability. Btw, we learned the hard way not to use FUSE (if you use FUSE, I pray for you). Engineering all of this is a story for another day and deserves a separate post in its own right. When a DM is idle, it goes to sleep and stops using CPU and RAM. When something pokes it, the DM will wake up in milliseconds with all of your files still there. Independent of disk size! This is because the disk isn&#x27;t welded to the box. In fact, this box can live in a different AZ, region, or even cloud, and can migrate to and from each. But that&#x27;s yet again another story for another day. Because everything is separated, CPU, RAM and storage can all resize while the DM is running, without a reboot, with storage holding up to however much S3 will let me put in it (read: infinite). And if the host dies, the DM automatically comes back on a new host at its last committed filesystem state, which was safely stored in object storage. Under the hood, the compute engine is powered by a real VM with its own kernel, root, Docker, Docker-in-Docker and &#x2F;dev&#x2F;kvm, so yes, you can run VMs inside your VM. Or, might I say, DMs inside your DM. I got 99 problems, but the E ain&#x27;t one. Now my only problem is agents sliding into my DMs. Take one for a spin at https:&#x2F;&#x2F;dedaluslabs.ai . Docs at https:&#x2F;&#x2F;docs.dedaluslabs.ai . Let me know what you think!",
           "why": "The local/open-weight ecosystem keeps making serious agent workflows cheaper to run, inspect, and iterate."
-        },
-        {
-          "title": "Show HN: A modeling kernel for architecture based on paper surfaces, built solo",
-          "source": "Hacker News",
-          "url": "https://commonplace-technologies.github.io/kernel/testbed/",
-          "meta": "16 pts · 8 comments",
-          "topics": [
-            "Tool use",
-            "Open weights",
-            "Major labs",
-            "Coding agents"
-          ],
-          "publishedAt": "2026-12-09T13:21:22Z",
-          "score": 131,
-          "summary": "Hi HN, My name is John, and I made a new geometry kernel specifically for architectural designers. I built it on my own over the last year, with a lot of help from coding agents. It is 100% TypeScript and runs fully in the browser (or Node). No native code, no wasm. I&#x27;m releasing it open source under Apache 2.0. There is a base kernel, an interoperability add-on for STEP import and export, and an MCP server to give LLMs direct access to the kernel. I&#x27;ve been working on 3D modeling tools for architects for over 25 years, including some modelers you&#x27;ve probably heard of. I&#x27;ve learned that, in the end, the user interface can only be as good, as intuitive, and as predictable as it needs to be if it sits on a solid geometric foundation: a geometry kernel. Geometry kernels have historically been hard problems to solve, and as a result there are very few of them in practical use today. ACIS, Parasolid, and the (amazing) OpenCASCADE are all very capable and mature, but were all designed with machined parts in mind. Machined parts abound with blends and fillets, and the vast majority of problem cases in existing kernels come from that kind of geometry. Buildings, on the other hand, have very few blends and fillets. Instead, buildings are mostly made from materials that arrive on the construction site in sheet form: plywood, glass, sheet metal for facades, and concrete formwork. So I focused on &#x27;paper surface&#x27; geometry instead. Surfaces you model in this kernel can be unfolded and saved as flat patterns that can be cut and reassembled. This kernel models flat, ruled, and developable surfaces best. It works with exact surfaces, not approximated triangle meshes. It has a flexible tolerance system, and it is honest about its limits. I am using AI extensively to manage the codebase, but all the design decisions (documented in the codebase) are mine. I have been working with architecture-scale modeling for a long time, so I am a bit opinionated about this. I couldn&#x27;t handle the testing surface alone without AI managing it for me. I&#x27;m looking for collaborators, critics, or people who can share problematic models (or modeling cases) that I can use to improve the kernel as it develops. I&#x27;m releasing this because I want to see other people build amazing new kinds of geometry modelers for architecture, design, or whatever they imagine! Try it in your browser: https:&#x2F;&#x2F;commonplace-technologies.github.io&#x2F;kernel&#x2F;testbed&#x2F; Repo: https:&#x2F;&#x2F;github.com&#x2F;commonplace-technologies&#x2F;kernel Docs: https:&#x2F;&#x2F;commonplace-technologies.github.io&#x2F;kernel&#x2F; Known limitations: https:&#x2F;&#x2F;github.com&#x2F;commonplace-technologies&#x2F;kernel&#x2F;blob&#x2F;main...",
-          "why": "MCP keeps surfacing as the connective tissue for more grounded agent workflows — standard tool surfaces are still one of the cleanest leverage points in the stack."
         }
       ]
     },
@@ -274,7 +242,7 @@
           "title": "google-gemini/gemini-cli",
           "source": "GitHub",
           "url": "https://github.com/google-gemini/gemini-cli",
-          "meta": "110012 stars · updated Wed, 16 Dec 2026 01:12:03 UTC",
+          "meta": "110033 stars · updated Wed, 16 Dec 2026 05:10:32 UTC",
           "topics": [
             "Tool use",
             "Open weights",
@@ -282,15 +250,31 @@
             "Coding agents"
           ],
           "publishedAt": "2025-04-17T17:04:31Z",
-          "score": 690546,
+          "score": 690684,
           "summary": "An open-source AI agent that brings the power of Gemini directly into your terminal.",
+          "why": "The local/open-weight ecosystem keeps making serious agent workflows cheaper to run, inspect, and iterate."
+        },
+        {
+          "title": "walidboulanouar/freefall",
+          "source": "GitHub",
+          "url": "https://github.com/walidboulanouar/freefall",
+          "meta": "15064 stars · updated Wed, 16 Dec 2026 14:14:42 UTC",
+          "topics": [
+            "Tool use",
+            "Voice and multimodal",
+            "Open weights",
+            "Major labs"
+          ],
+          "publishedAt": "2026-12-16T14:14:42Z",
+          "score": 95884,
+          "summary": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
           "why": "The local/open-weight ecosystem keeps making serious agent workflows cheaper to run, inspect, and iterate."
         },
         {
           "title": "LearningCircuit/local-deep-research",
           "source": "GitHub",
           "url": "https://github.com/LearningCircuit/local-deep-research",
-          "meta": "9801 stars · updated Wed, 16 Dec 2026 03:29:26 UTC",
+          "meta": "9803 stars · updated Wed, 16 Dec 2026 14:48:12 UTC",
           "topics": [
             "Tool use",
             "Evaluation",
@@ -298,37 +282,21 @@
             "Major labs"
           ],
           "publishedAt": "2025-02-09T15:41:32Z",
-          "score": 60916,
+          "score": 60930,
           "summary": "~95% on SimpleQA (e.g. Qwen3.6-27B on a 3090). Supports all local and cloud LLMs (llama.cpp, Ollama, Google, ...). 10+ search engines - arXiv, PubMed, your private documents. Everything Local & Encrypted.",
-          "why": "The local/open-weight ecosystem keeps making serious agent workflows cheaper to run, inspect, and iterate."
-        },
-        {
-          "title": "walidboulanouar/freefall",
-          "source": "GitHub",
-          "url": "https://github.com/walidboulanouar/freefall",
-          "meta": "8430 stars · updated Wed, 16 Dec 2026 02:44:17 UTC",
-          "topics": [
-            "Tool use",
-            "Voice and multimodal",
-            "Open weights",
-            "Major labs"
-          ],
-          "publishedAt": "2026-12-16T02:44:17Z",
-          "score": 53704,
-          "summary": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
           "why": "The local/open-weight ecosystem keeps making serious agent workflows cheaper to run, inspect, and iterate."
         },
         {
           "title": "51bodila/all-uncensored-ai",
           "source": "GitHub",
           "url": "https://github.com/51bodila/all-uncensored-ai",
-          "meta": "7023 stars · updated Mon, 14 Dec 2026 08:12:37 UTC",
+          "meta": "7104 stars · updated Mon, 14 Dec 2026 08:12:37 UTC",
           "topics": [
             "Open weights",
             "Coding agents"
           ],
           "publishedAt": "2026-12-14T08:12:37Z",
-          "score": 43770,
+          "score": 44270,
           "summary": "Your own uncensored AI on your computer or phone. One command checks your device, picks the best ranked model, installs and tunes it in Ollama. Free, offline, private.",
           "why": "The local/open-weight ecosystem keeps making serious agent workflows cheaper to run, inspect, and iterate."
         }
@@ -341,9 +309,9 @@
       "signalCount": 34,
       "whyItMatters": "The strongest practical signal right now is still better tooling around how models call, sequence, and recover from actions.",
       "signals": [
-        "Hacker News: Show HN: A modeling kernel for architecture based on paper surfaces, built solo",
-        "OpenAI: Ollive AI keeps agents in check with the Decisions API and Codex",
-        "OpenAI: At CodeRabbit, a designer turns ideas into software with Codex"
+        "OpenAI: How teams across MIXI build software with Codex",
+        "OpenAI: At CodeRabbit, a designer turns ideas into software with Codex",
+        "OpenAI: Ollive AI keeps agents in check with the Decisions API and Codex"
       ]
     },
     {
@@ -351,14 +319,14 @@
       "signalCount": 27,
       "whyItMatters": "The comment volume makes this a good proxy for what technically engaged builders think is worth paying attention to.",
       "signals": [
-        "Hacker News: Show HN: A modeling kernel for architecture based on paper surfaces, built solo",
-        "OpenAI: Ollive AI keeps agents in check with the Decisions API and Codex",
-        "OpenAI: At CodeRabbit, a designer turns ideas into software with Codex"
+        "OpenAI: How teams across MIXI build software with Codex",
+        "OpenAI: At CodeRabbit, a designer turns ideas into software with Codex",
+        "OpenAI: Ollive AI keeps agents in check with the Decisions API and Codex"
       ]
     },
     {
       "topic": "Interfaces",
-      "signalCount": 17,
+      "signalCount": 20,
       "whyItMatters": "Agent UX is moving beyond chat boxes — interface design is becoming part of the research frontier.",
       "signals": [
         "Hacker News: Show HN: Dedalus Machines – Putting the E back in EC2",
@@ -372,18 +340,18 @@
       "whyItMatters": "The local/open-weight ecosystem keeps making serious agent workflows cheaper to run, inspect, and iterate.",
       "signals": [
         "Hacker News: Show HN: Dedalus Machines – Putting the E back in EC2",
-        "Hacker News: Show HN: A modeling kernel for architecture based on paper surfaces, built solo",
-        "GitHub: walidboulanouar/freefall"
+        "GitHub: walidboulanouar/freefall",
+        "GitHub: 51bodila/all-uncensored-ai"
       ]
     },
     {
       "topic": "Major labs",
-      "signalCount": 15,
+      "signalCount": 16,
       "whyItMatters": "Major lab launches still reshape the practical design space for agent builders almost overnight.",
       "signals": [
-        "Hacker News: Show HN: A modeling kernel for architecture based on paper surfaces, built solo",
-        "OpenAI: Ollive AI keeps agents in check with the Decisions API and Codex",
-        "OpenAI: At CodeRabbit, a designer turns ideas into software with Codex"
+        "OpenAI: How teams across MIXI build software with Codex",
+        "OpenAI: At CodeRabbit, a designer turns ideas into software with Codex",
+        "OpenAI: Ollive AI keeps agents in check with the Decisions API and Codex"
       ]
     },
     {
