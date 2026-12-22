@@ -1,13 +1,12 @@
 {
-  "generatedAt": "2026-12-22T11:11:35Z",
+  "generatedAt": "2026-12-22T18:58:40Z",
   "windowDays": 7,
   "summary": "This cycle says major labs are packaging agent workflows for broader adoption (Gemini Spark, Codex mobile), Codex keeps expanding — mobile, enterprise, and deeper agent-loop engineering. The deeper pattern is that agentic AI is being compressed, packaged, and made more inspectable at the same time.",
   "sourceStats": {
-    "items": 35,
+    "items": 31,
     "sources": {
-      "GitHub": 28,
-      "Google AI": 4,
-      "Hacker News": 1,
+      "GitHub": 27,
+      "Google AI": 2,
       "OpenAI": 2
     }
   },
@@ -54,34 +53,18 @@
       "why": "Major lab launches still reshape the practical design space for agent builders almost overnight."
     },
     {
-      "title": "Show HN: Dedalus Machines – Putting the E back in EC2",
-      "source": "Hacker News",
-      "url": "https://news.ycombinator.com/item?id=50905886",
-      "meta": "131 pts · 63 comments",
-      "topics": [
-        "Memory and state",
-        "Open weights",
-        "Interfaces",
-        "Infra and retrieval"
-      ],
-      "publishedAt": "2026-12-15T15:10:39Z",
-      "score": 506,
-      "summary": "When I was young and naïve, I was in love with AWS Lambda. Only billed when it&#x27;s used. Super cheap when billed. Then I got older, lost the rosy glasses, and started asking it for things. No root access? Fine, I&#x27;ll live. No Docker? Really?? Nothing can run longer than 15 minutes? Seriously!? I can&#x27;t even write a file outside &#x2F;tmp? Come on! And keeping that file around until tomorrow takes a VPC, a security group and a mount target? There&#x27;s gotta be an easier way... So I went back to EC2. A real computer, finally. But it&#x27;s a fixed size, and scaling up requires a PhD in distributed systems. I was told to use an Auto Scaling Group (which, it turns out, scales by adding more machines, not by growing the one I have). So I learned ECS, where I got less control for more money. Boooo... Then Fargate. WTF is a Fargate?? Then EKS. Do I really need fucking Kubernetes for a weekend project?? Then Elastic Beanstalk. Am I in Jack and the Beanstalk now? Fee-fi-fo-fum. Scaling down is a research project. The disk is either instance storage, which is fixed and dies with the box, or an EBS volume, which comes with ALLLL the pain of yet another AWS service and its weird rules. It grows, but only once every six hours, and then I still have to resize the filesystem by hand. I learned that one the hard way when my production database needed to auto-resize twice in under six hours and couldn&#x27;t. The managing team told me to kick rocks, and production was bricked for hours over something that should have been a cloud primitive from the get-go. And the disk never shrinks. To shrink your disk, you have to make a NEW smaller volume, copy every byte over and swap the disks. I pay for every GB I provisioned, not every GB I use. Well, until two weeks ago, when AWS launched Adaptive Volumes that bill for what&#x27;s actually stored. But only if my OS sends TRIM. And only on big volumes, because under 250 GB they cost more. And the free baseline IOPS are gone, so now I pay for those separately. And the full savings need a detach and reattach, which for a boot disk means stopping the instance. And they can&#x27;t be Multi-AZ, which launched the same day. WTF!? So I gave up and kept my one little EC2 box. I could turn it off at night, but now I need to wait for it to boot every morning. I just checked before writing this to remind myself: it&#x27;s not usable until TWO FUCKING MINUTES after I make the API call. Dozens of seconds for each new box is not gonna cut it for my quadrillion agents. So I left my EC2 box on, but every month that dastardly AWS bill makes me wanna cry. What I actually wanted was a computer that acts like Lambda when nothing is running on it and like EC2 when something is. When I&#x27;m not using it, it should cost nothing. When I&#x27;m using it, especially for serious workloads, it should be a real Linux box with root access. And properly virtualized, with its own kernel. And a disk that&#x27;s still there tomorrow. Or in ten years. And a disk that automatically grows when it fills up, without me having to babysit it. And if the disk can resize, might as well resize the CPU and RAM too! This should all happen live, and ideally instantly, without needing to reboot, and without me incidentally getting an AWS certification. We&#x27;re in the cloud for cryin&#x27; out loud. Whatever happened to the virtualization I used to know and love!? The E in EC2 literally stands for Elastic. Surprisingly, this primitive I wanted didn&#x27;t exist. So I built it. I&#x27;m calling it a Dedalus Machine, or a DM for short. It sleeps when idle and wakes in milliseconds with all of your files still there. CPU, RAM and storage resize live, no reboot. And it&#x27;s a real VM with its own kernel, root, Docker and &#x2F;dev&#x2F;kvm, so yes, DMs inside your DM. Here&#x27;s how it works... I took inspiration from the database folks and disaggregated the compute layer from the storage layer. This was actually non-trivial to realize, so I will save you the months of deep thinking. Sun Micro used to say \"The network is the computer\" (Cloudflare owns that trademark now, lol). Actually, it turns out that the disk is the computer. Writes land in a local journal at local-disk speed before they get checkpointed off the host (WAL blocks over S3 pattern). To make this all work, my team and I (invented and) use dedalusfs, a 100% POSIX-compliant filesystem backed by object storage with no disk underneath it at all. DMs run either dedalusfs or a plain block device (ext4, xfs, btrfs, APFS, your pick). The compute can come and go while your files stay put, safe and sound in S3’s 11 nines of durability. Btw, we learned the hard way not to use FUSE (if you use FUSE, I pray for you). Engineering all of this is a story for another day and deserves a separate post in its own right. When a DM is idle, it goes to sleep and stops using CPU and RAM. When something pokes it, the DM will wake up in milliseconds with all of your files still there. Independent of disk size! This is because the disk isn&#x27;t welded to the box. In fact, this box can live in a different AZ, region, or even cloud, and can migrate to and from each. But that&#x27;s yet again another story for another day. Because everything is separated, CPU, RAM and storage can all resize while the DM is running, without a reboot, with storage holding up to however much S3 will let me put in it (read: infinite). And if the host dies, the DM automatically comes back on a new host at its last committed filesystem state, which was safely stored in object storage. Under the hood, the compute engine is powered by a real VM with its own kernel, root, Docker, Docker-in-Docker and &#x2F;dev&#x2F;kvm, so yes, you can run VMs inside your VM. Or, might I say, DMs inside your DM. I got 99 problems, but the E ain&#x27;t one. Now my only problem is agents sliding into my DMs. Take one for a spin at https:&#x2F;&#x2F;dedaluslabs.ai . Docs at https:&#x2F;&#x2F;docs.dedaluslabs.ai . Let me know what you think!",
-      "why": "The local/open-weight ecosystem keeps making serious agent workflows cheaper to run, inspect, and iterate."
-    },
-    {
       "title": "walidboulanouar/freefall",
       "source": "GitHub",
       "url": "https://github.com/walidboulanouar/freefall",
-      "meta": "39353 stars · updated Mon, 21 Dec 2026 03:58:22 UTC",
+      "meta": "39953 stars · updated Tue, 22 Dec 2026 18:00:56 UTC",
       "topics": [
         "Tool use",
         "Voice and multimodal",
         "Open weights",
         "Major labs"
       ],
-      "publishedAt": "2026-12-21T03:58:22Z",
-      "score": 249468,
+      "publishedAt": "2026-12-22T18:00:56Z",
+      "score": 253272,
       "summary": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
       "why": "The local/open-weight ecosystem keeps making serious agent workflows cheaper to run, inspect, and iterate."
     },
@@ -89,15 +72,15 @@
       "title": "lymvista/DeskDive",
       "source": "GitHub",
       "url": "https://github.com/lymvista/DeskDive",
-      "meta": "5110 stars · updated Tue, 22 Dec 2026 04:55:48 UTC",
+      "meta": "5314 stars · updated Tue, 22 Dec 2026 14:40:43 UTC",
       "topics": [
         "Tool use",
         "Voice and multimodal",
         "Open weights",
         "Major labs"
       ],
-      "publishedAt": "2026-12-22T04:55:48Z",
-      "score": 31938,
+      "publishedAt": "2026-12-22T14:40:43Z",
+      "score": 33230,
       "summary": "Open-source ~10-14 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP.",
       "why": "MCP keeps surfacing as the connective tissue for more grounded agent workflows — standard tool surfaces are still one of the cleanest leverage points in the stack."
     }
@@ -161,57 +144,13 @@
           "score": 180,
           "summary": "What artists taught us about creative tools in 2026",
           "why": "The strongest practical signal right now is still better tooling around how models call, sequence, and recover from actions."
-        },
-        {
-          "title": "A more helpful creative agent in Google Flow",
-          "url": "https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/",
-          "publishedAt": "Tue, 15 Dec 2026 18:00:00 +0000",
-          "source": "Google AI",
-          "meta": "Tue, 15 Dec 2026 18:00:00 GMT",
-          "topics": [
-            "Major labs"
-          ],
-          "score": 180,
-          "summary": "A more helpful creative agent in Google Flow",
-          "why": "Major lab launches still reshape the practical design space for agent builders almost overnight."
-        },
-        {
-          "title": "3 things we learned from 60 million AI interactions",
-          "url": "https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/",
-          "publishedAt": "Tue, 15 Dec 2026 14:00:00 +0000",
-          "source": "Google AI",
-          "meta": "Tue, 15 Dec 2026 14:00:00 GMT",
-          "topics": [
-            "Major labs",
-            "Interfaces"
-          ],
-          "score": 180,
-          "summary": "3 things we learned from 60 million AI interactions",
-          "why": "Agent UX is moving beyond chat boxes — interface design is becoming part of the research frontier."
         }
       ]
     },
     {
       "key": "hacker-news",
       "label": "Hacker News",
-      "items": [
-        {
-          "title": "Show HN: Dedalus Machines – Putting the E back in EC2",
-          "source": "Hacker News",
-          "url": "https://news.ycombinator.com/item?id=50905886",
-          "meta": "131 pts · 63 comments",
-          "topics": [
-            "Memory and state",
-            "Open weights",
-            "Interfaces",
-            "Infra and retrieval"
-          ],
-          "publishedAt": "2026-12-15T15:10:39Z",
-          "score": 506,
-          "summary": "When I was young and naïve, I was in love with AWS Lambda. Only billed when it&#x27;s used. Super cheap when billed. Then I got older, lost the rosy glasses, and started asking it for things. No root access? Fine, I&#x27;ll live. No Docker? Really?? Nothing can run longer than 15 minutes? Seriously!? I can&#x27;t even write a file outside &#x2F;tmp? Come on! And keeping that file around until tomorrow takes a VPC, a security group and a mount target? There&#x27;s gotta be an easier way... So I went back to EC2. A real computer, finally. But it&#x27;s a fixed size, and scaling up requires a PhD in distributed systems. I was told to use an Auto Scaling Group (which, it turns out, scales by adding more machines, not by growing the one I have). So I learned ECS, where I got less control for more money. Boooo... Then Fargate. WTF is a Fargate?? Then EKS. Do I really need fucking Kubernetes for a weekend project?? Then Elastic Beanstalk. Am I in Jack and the Beanstalk now? Fee-fi-fo-fum. Scaling down is a research project. The disk is either instance storage, which is fixed and dies with the box, or an EBS volume, which comes with ALLLL the pain of yet another AWS service and its weird rules. It grows, but only once every six hours, and then I still have to resize the filesystem by hand. I learned that one the hard way when my production database needed to auto-resize twice in under six hours and couldn&#x27;t. The managing team told me to kick rocks, and production was bricked for hours over something that should have been a cloud primitive from the get-go. And the disk never shrinks. To shrink your disk, you have to make a NEW smaller volume, copy every byte over and swap the disks. I pay for every GB I provisioned, not every GB I use. Well, until two weeks ago, when AWS launched Adaptive Volumes that bill for what&#x27;s actually stored. But only if my OS sends TRIM. And only on big volumes, because under 250 GB they cost more. And the free baseline IOPS are gone, so now I pay for those separately. And the full savings need a detach and reattach, which for a boot disk means stopping the instance. And they can&#x27;t be Multi-AZ, which launched the same day. WTF!? So I gave up and kept my one little EC2 box. I could turn it off at night, but now I need to wait for it to boot every morning. I just checked before writing this to remind myself: it&#x27;s not usable until TWO FUCKING MINUTES after I make the API call. Dozens of seconds for each new box is not gonna cut it for my quadrillion agents. So I left my EC2 box on, but every month that dastardly AWS bill makes me wanna cry. What I actually wanted was a computer that acts like Lambda when nothing is running on it and like EC2 when something is. When I&#x27;m not using it, it should cost nothing. When I&#x27;m using it, especially for serious workloads, it should be a real Linux box with root access. And properly virtualized, with its own kernel. And a disk that&#x27;s still there tomorrow. Or in ten years. And a disk that automatically grows when it fills up, without me having to babysit it. And if the disk can resize, might as well resize the CPU and RAM too! This should all happen live, and ideally instantly, without needing to reboot, and without me incidentally getting an AWS certification. We&#x27;re in the cloud for cryin&#x27; out loud. Whatever happened to the virtualization I used to know and love!? The E in EC2 literally stands for Elastic. Surprisingly, this primitive I wanted didn&#x27;t exist. So I built it. I&#x27;m calling it a Dedalus Machine, or a DM for short. It sleeps when idle and wakes in milliseconds with all of your files still there. CPU, RAM and storage resize live, no reboot. And it&#x27;s a real VM with its own kernel, root, Docker and &#x2F;dev&#x2F;kvm, so yes, DMs inside your DM. Here&#x27;s how it works... I took inspiration from the database folks and disaggregated the compute layer from the storage layer. This was actually non-trivial to realize, so I will save you the months of deep thinking. Sun Micro used to say \"The network is the computer\" (Cloudflare owns that trademark now, lol). Actually, it turns out that the disk is the computer. Writes land in a local journal at local-disk speed before they get checkpointed off the host (WAL blocks over S3 pattern). To make this all work, my team and I (invented and) use dedalusfs, a 100% POSIX-compliant filesystem backed by object storage with no disk underneath it at all. DMs run either dedalusfs or a plain block device (ext4, xfs, btrfs, APFS, your pick). The compute can come and go while your files stay put, safe and sound in S3’s 11 nines of durability. Btw, we learned the hard way not to use FUSE (if you use FUSE, I pray for you). Engineering all of this is a story for another day and deserves a separate post in its own right. When a DM is idle, it goes to sleep and stops using CPU and RAM. When something pokes it, the DM will wake up in milliseconds with all of your files still there. Independent of disk size! This is because the disk isn&#x27;t welded to the box. In fact, this box can live in a different AZ, region, or even cloud, and can migrate to and from each. But that&#x27;s yet again another story for another day. Because everything is separated, CPU, RAM and storage can all resize while the DM is running, without a reboot, with storage holding up to however much S3 will let me put in it (read: infinite). And if the host dies, the DM automatically comes back on a new host at its last committed filesystem state, which was safely stored in object storage. Under the hood, the compute engine is powered by a real VM with its own kernel, root, Docker, Docker-in-Docker and &#x2F;dev&#x2F;kvm, so yes, you can run VMs inside your VM. Or, might I say, DMs inside your DM. I got 99 problems, but the E ain&#x27;t one. Now my only problem is agents sliding into my DMs. Take one for a spin at https:&#x2F;&#x2F;dedaluslabs.ai . Docs at https:&#x2F;&#x2F;docs.dedaluslabs.ai . Let me know what you think!",
-          "why": "The local/open-weight ecosystem keeps making serious agent workflows cheaper to run, inspect, and iterate."
-        }
-      ]
+      "items": []
     },
     {
       "key": "reddit",
@@ -231,15 +170,15 @@
           "title": "walidboulanouar/freefall",
           "source": "GitHub",
           "url": "https://github.com/walidboulanouar/freefall",
-          "meta": "39353 stars · updated Mon, 21 Dec 2026 03:58:22 UTC",
+          "meta": "39953 stars · updated Tue, 22 Dec 2026 18:00:56 UTC",
           "topics": [
             "Tool use",
             "Voice and multimodal",
             "Open weights",
             "Major labs"
           ],
-          "publishedAt": "2026-12-21T03:58:22Z",
-          "score": 249468,
+          "publishedAt": "2026-12-22T18:00:56Z",
+          "score": 253272,
           "summary": "The #1 open-source alternative to OpenAI Skydive. Talk, it clicks. Voice + screen agent for macOS that works with any model.",
           "why": "The local/open-weight ecosystem keeps making serious agent workflows cheaper to run, inspect, and iterate."
         },
@@ -247,15 +186,15 @@
           "title": "lymvista/DeskDive",
           "source": "GitHub",
           "url": "https://github.com/lymvista/DeskDive",
-          "meta": "5110 stars · updated Tue, 22 Dec 2026 04:55:48 UTC",
+          "meta": "5314 stars · updated Tue, 22 Dec 2026 14:40:43 UTC",
           "topics": [
             "Tool use",
             "Voice and multimodal",
             "Open weights",
             "Major labs"
           ],
-          "publishedAt": "2026-12-22T04:55:48Z",
-          "score": 31938,
+          "publishedAt": "2026-12-22T14:40:43Z",
+          "score": 33230,
           "summary": "Open-source ~10-14 MB Rust alternative to OpenAI Skydive for Linux, Windows & macOS. <6 ms capture, DeepSeek / Gemini Live / Ollama / any model + stdio MCP.",
           "why": "MCP keeps surfacing as the connective tissue for more grounded agent workflows — standard tool surfaces are still one of the cleanest leverage points in the stack."
         },
@@ -263,27 +202,26 @@
           "title": "Bndrwe/bob",
           "source": "GitHub",
           "url": "https://github.com/Bndrwe/bob",
-          "meta": "2933 stars · updated Tue, 22 Dec 2026 10:44:46 UTC",
+          "meta": "3003 stars · updated Tue, 22 Dec 2026 14:39:51 UTC",
           "topics": [
             "Tool use",
-            "Evaluation",
             "Coding agents"
           ],
-          "publishedAt": "2026-12-22T10:44:46Z",
-          "score": 18292,
-          "summary": "3D modeling, animation and photoreal rendering for AI agents. 189x faster than Blender on average across 31 benchmark parts. One 1.22 MB file, no dependencies.",
+          "publishedAt": "2026-12-22T14:39:51Z",
+          "score": 18726,
+          "summary": "A 3D modeling, lighting and rendering engine for AI agents. One 1.16 MB file, no dependencies.",
           "why": "The strongest practical signal right now is still better tooling around how models call, sequence, and recover from actions."
         },
         {
           "title": "TiElixir/blender-anything",
           "source": "GitHub",
           "url": "https://github.com/TiElixir/blender-anything",
-          "meta": "1913 stars · updated Mon, 21 Dec 2026 21:27:56 UTC",
+          "meta": "1955 stars · updated Mon, 21 Dec 2026 21:27:56 UTC",
           "topics": [
             "Coding agents"
           ],
           "publishedAt": "2026-12-21T21:27:56Z",
-          "score": 11946,
+          "score": 12210,
           "summary": "Film a place on your phone, get it back in Blender at real size. An agent skill that measures first and labels its guesses.",
           "why": "This is a live signal for where agent building is getting more real, usable, or weirdly interesting."
         }
@@ -293,7 +231,7 @@
   "tangentRadar": [
     {
       "topic": "Tool use",
-      "signalCount": 23,
+      "signalCount": 22,
       "whyItMatters": "The strongest practical signal right now is still better tooling around how models call, sequence, and recover from actions.",
       "signals": [
         "OpenAI: How a small wealth firm puts ChatGPT, Codex, and dots to work",
@@ -303,7 +241,7 @@
     },
     {
       "topic": "Major labs",
-      "signalCount": 17,
+      "signalCount": 14,
       "whyItMatters": "Major lab launches still reshape the practical design space for agent builders almost overnight.",
       "signals": [
         "OpenAI: Staying in the loop: Measuring human oversight of agent-mediated AI research",
@@ -313,27 +251,27 @@
     },
     {
       "topic": "Open weights",
-      "signalCount": 14,
+      "signalCount": 13,
       "whyItMatters": "The local/open-weight ecosystem keeps making serious agent workflows cheaper to run, inspect, and iterate.",
       "signals": [
-        "Hacker News: Show HN: Dedalus Machines – Putting the E back in EC2",
         "GitHub: walidboulanouar/freefall",
-        "GitHub: lymvista/DeskDive"
+        "GitHub: lymvista/DeskDive",
+        "GitHub: web-casa/divemakeup"
       ]
     },
     {
       "topic": "Interfaces",
-      "signalCount": 13,
+      "signalCount": 11,
       "whyItMatters": "Agent UX is moving beyond chat boxes — interface design is becoming part of the research frontier.",
       "signals": [
-        "Hacker News: Show HN: Dedalus Machines – Putting the E back in EC2",
-        "Google AI: 3 things we learned from 60 million AI interactions",
-        "GitHub: chuplung/grok-god-mode"
+        "GitHub: chuplung/grok-god-mode",
+        "GitHub: Sudhendra/pretrain-index",
+        "GitHub: huizhi-ai/AI-IAM"
       ]
     },
     {
       "topic": "Coding agents",
-      "signalCount": 11,
+      "signalCount": 10,
       "whyItMatters": "The comment volume makes this a good proxy for what technically engaged builders think is worth paying attention to.",
       "signals": [
         "OpenAI: How a small wealth firm puts ChatGPT, Codex, and dots to work",
